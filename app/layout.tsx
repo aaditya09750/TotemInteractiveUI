@@ -16,8 +16,9 @@ import {
 
 const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600'],
   display: 'swap',
+  variable: '--font-poppins',
 })
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://totem-tech-concept.vercel.app'
@@ -94,7 +95,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={poppins.className} suppressHydrationWarning>
+    <html lang="en" className={`${poppins.className} ${poppins.variable}`} suppressHydrationWarning>
       <head>
         {/* JSON-LD Structured Data */}
         <StructuredData data={generateOrganizationSchema()} />

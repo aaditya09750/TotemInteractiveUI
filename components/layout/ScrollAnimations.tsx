@@ -34,27 +34,41 @@ export default function ScrollAnimations() {
 
     const mm = gsap.matchMedia()
     let refreshRaf = 0
+    let progressRaf = 0
+    let active = true
+
+    // 1. Top reading progress hairline synced to full document height (including GSAP pin spacers)
+    const progressEls = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-progress]'))
+
+    const updateScrollProgress = () => {
+      if (!active || progressEls.length === 0) return
+      const doc = document.documentElement
+      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight)
+      const ratio = maxScroll > 0 ? window.scrollY / maxScroll : 0
+      const clamped = Math.min(1, Math.max(0, ratio))
+      const transformValue = `scaleX(${clamped.toFixed(4)})`
+      for (const el of progressEls) {
+        el.style.transform = transformValue
+      }
+    }
+
+    const scheduleProgressUpdate = () => {
+      cancelAnimationFrame(progressRaf)
+      progressRaf = requestAnimationFrame(updateScrollProgress)
+    }
+
+    updateScrollProgress()
+    window.addEventListener('scroll', scheduleProgressUpdate, { passive: true })
+    window.addEventListener('resize', scheduleProgressUpdate, { passive: true })
+    window.addEventListener('totem:layout-change', scheduleProgressUpdate)
+
+    let resizeObserver: ResizeObserver | null = null
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(scheduleProgressUpdate)
+      resizeObserver.observe(document.body)
+    }
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // 1. Top reading progress hairline (both desktop & mobile shells)
-      const progressEls = gsap.utils.toArray<HTMLElement>('[data-scroll-progress]')
-      progressEls.forEach((progressEl) => {
-        gsap.fromTo(
-          progressEl,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: document.documentElement,
-              start: 'top top',
-              end: 'bottom bottom',
-              scrub: 0.2,
-            },
-          },
-        )
-      })
-
       // 2. Hero above-the-fold opening choreography
       const heroEls = gsap.utils.toArray<HTMLElement>('[data-hero-enter]')
       if (heroEls.length > 0) {
@@ -172,10 +186,16 @@ export default function ScrollAnimations() {
           )
           revealedCounters.forEach((el) => animateCounter(el))
           ScrollTrigger.refresh()
+          scheduleProgressUpdate()
         })
       }
 
       window.addEventListener('totem:layout-change', onLayoutChange)
+      void document.fonts?.ready.then(() => {
+        if (!active) return
+        ScrollTrigger.refresh()
+        scheduleProgressUpdate()
+      })
 
       return () => {
         window.removeEventListener('totem:layout-change', onLayoutChange)
@@ -183,7 +203,13 @@ export default function ScrollAnimations() {
     })
 
     return () => {
+      active = false
+      cancelAnimationFrame(progressRaf)
       cancelAnimationFrame(refreshRaf)
+      window.removeEventListener('scroll', scheduleProgressUpdate)
+      window.removeEventListener('resize', scheduleProgressUpdate)
+      window.removeEventListener('totem:layout-change', scheduleProgressUpdate)
+      resizeObserver?.disconnect()
       mm.revert()
     }
   }, [])

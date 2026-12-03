@@ -31,7 +31,7 @@
   --border-eerie-black: hsla(0, 0%, 13%, 1);
   --border-smoky-black: hsla(0, 0%, 6%, 1);
   --fontFamily-recoleta: 'Recoleta', serif;
-  --fontFamily-poppins: 'Poppins', sans-serif;
+  --fontFamily-poppins: var(--font-poppins), 'Poppins', sans-serif;
   --fontSize-1: 4.6rem;
   --fontSize-2: 4.5rem;
   --fontSize-3: 4rem;
@@ -42,8 +42,8 @@
   --fontSize-8: 1.6rem;
   --fontSize-9: 1.5rem;
   --fontSize-10: 1.4rem;
-  --weight-regular: 400;
-  --weight-medium: 500;
+  --weight-regular: 300;
+  --weight-medium: 400;
   --surface-glass: linear-gradient(
     180deg,
     hsla(0, 0%, 100%, 0.04) 0%,
@@ -140,11 +140,15 @@ body {
   background-color: var(--bg-black);
   color: var(--text-light-gray);
   font-family: var(--fontFamily-poppins);
+  font-weight: var(--weight-regular);
   font-size: var(--fontSize-8);
   line-height: 1.75;
   overflow-x: clip;
   overflow-y: auto;
   overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body:has(.preloader:not(.loaded)) {
@@ -248,7 +252,7 @@ body.nav-active {
 .title {
   color: var(--text-white);
   font-family: var(--fontFamily-recoleta);
-  font-weight: var(--weight-regular);
+  font-weight: 400;
 }
 
 .h1 {
@@ -381,7 +385,7 @@ body.nav-active {
 }
 .preloader-label {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.2em;
   color: hsla(142, 85%, 68%, 0.95);
 }
@@ -417,7 +421,7 @@ body.nav-active {
   -webkit-backdrop-filter: blur(10px);
   color: var(--text-white);
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.06em;
   transition:
     border-color var(--transition-1),
@@ -550,7 +554,7 @@ body.nav-active {
   position: relative;
   padding-block: 4px;
   font-size: 1.45rem;
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.04em;
   color: hsla(0, 0%, 100%, 0.84);
   transition: color 300ms ease;
@@ -690,7 +694,7 @@ body.nav-active {
 }
 .totem-mobile-meta-label {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.16em;
   color: var(--accent-emerald);
   margin-block-end: 6px;
@@ -938,7 +942,7 @@ body.nav-active {
 }
 .service-card-num {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.14em;
   color: hsla(0, 0%, 100%, 0.45);
 }
@@ -949,7 +953,7 @@ body.nav-active {
   color: var(--text-white);
   font-family: var(--fontFamily-recoleta);
   font-size: 2rem;
-  font-weight: var(--weight-regular);
+  font-weight: 400;
   line-height: 1.25;
 }
 .service-card-hook {
@@ -997,7 +1001,7 @@ body.nav-active {
 .service-inspector-kicker {
   display: block;
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-emerald);
@@ -1005,7 +1009,7 @@ body.nav-active {
 }
 .service-inspector-block-label {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: hsla(0, 0%, 100%, 0.46);
@@ -1194,7 +1198,7 @@ body.nav-active {
 
 .skill-wrapper .span {
   font-family: var(--fontFamily-recoleta);
-  font-weight: var(--weight-medium);
+  font-weight: 400;
 }
 
 .skill-wrapper .value {
@@ -1231,7 +1235,7 @@ body.nav-active {
 .sk-row-label {
   font-family: var(--fontFamily-poppins);
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 400;
   color: hsla(0, 0%, 100%, 0.35);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1989,7 +1993,7 @@ textarea.input-field {
   align-items: center;
   gap: 8px;
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: hsla(0, 0%, 100%, 0.55);
@@ -2027,7 +2031,7 @@ textarea.input-field {
 .hero-eyebrow {
   display: inline-block;
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-emerald);
@@ -2217,7 +2221,7 @@ textarea.input-field {
   border: 1px solid hsla(142, 85%, 52%, 0.25);
   background: hsla(0, 0%, 0%, 0.62);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.14em;
   color: hsla(142, 85%, 72%, 0.88);
 }
@@ -2361,7 +2365,7 @@ textarea.input-field {
 }
 .velocity-window-label {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.14em;
   color: hsla(0, 0%, 100%, 0.45);
 }
@@ -2373,7 +2377,7 @@ textarea.input-field {
 .velocity-compare-tab {
   padding: 14px 16px;
   font-size: 1.35rem;
-  font-weight: 500;
+  font-weight: 400;
   color: hsla(0, 0%, 100%, 0.55);
   transition:
     background-color var(--transition-1),
@@ -2440,7 +2444,7 @@ textarea.input-field {
 }
 .velocity-stat-label {
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-emerald);
@@ -2568,7 +2572,7 @@ textarea.input-field {
 }
 .icp-tile-badge {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.12em;
   color: hsla(0, 0%, 100%, 0.45);
 }
@@ -2674,7 +2678,7 @@ textarea.input-field {
 }
 .metric-category {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.14em;
   color: var(--accent-emerald);
 }
@@ -2686,7 +2690,7 @@ textarea.input-field {
 }
 .metric-title {
   font-size: 1.6rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-white);
 }
 .metric-detail {
@@ -2766,7 +2770,7 @@ textarea.input-field {
 }
 .philosophy-bento-num {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.14em;
   color: var(--accent-emerald);
 }
@@ -2831,7 +2835,7 @@ section[id] {
 .funnel-tab {
   padding: 13px 12px;
   font-size: 1.3rem;
-  font-weight: 500;
+  font-weight: 400;
   color: hsla(0, 0%, 100%, 0.55);
   transition:
     background-color var(--transition-1),
@@ -2941,7 +2945,7 @@ textarea.contact-textarea {
   padding: 10px 16px;
   border-block-end: 1px solid var(--border-eerie-black);
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.14em;
   color: hsla(0, 0%, 100%, 0.65);
 }
@@ -2990,7 +2994,7 @@ textarea.contact-textarea {
 }
 .contact-item-label {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.14em;
   color: hsla(0, 0%, 100%, 0.48);
   margin-block-end: 4px;
@@ -3031,6 +3035,7 @@ textarea.contact-textarea {
   background: linear-gradient(90deg, var(--accent-emerald) 0%, hsla(142, 85%, 70%, 0.85) 100%);
   transform-origin: left center;
   transform: scaleX(0);
+  will-change: transform;
   pointer-events: none;
 }
 .section-line-draw {
@@ -3118,7 +3123,7 @@ textarea.contact-textarea {
 }
 .strategy-kicker {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.14em;
   color: var(--accent-emerald);
   margin-block-end: 4px;
@@ -3140,7 +3145,7 @@ textarea.contact-textarea {
 }
 .strategy-block-title {
   font-size: 1.15rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: hsla(0, 0%, 100%, 0.5);
@@ -3270,7 +3275,7 @@ textarea.contact-textarea {
   border: 1px solid hsla(0, 0%, 100%, 0.16);
   background: hsla(0, 0%, 0%, 0.72);
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.12em;
   color: var(--text-white);
 }
@@ -3312,7 +3317,7 @@ textarea.contact-textarea {
 .showcase-velocity-tab {
   padding: 10px 12px;
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 400;
   color: hsla(0, 0%, 100%, 0.55);
 }
 .showcase-velocity-tab:first-child {
@@ -3346,7 +3351,7 @@ textarea.contact-textarea {
   background: var(--accent-emerald);
   color: #050805;
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: 500;
   transition:
     transform var(--transition-1),
     box-shadow var(--transition-1);
