@@ -1,25 +1,34 @@
-import Image from 'next/image'
-import { certs } from '@/data/constants'
+import { verifiedMetrics } from '@/data/constants'
 
 export default function AchievementsTab() {
   return (
-    <>
-      <h3 className="h4 title section-title">My Achievements.</h3>
-      <ul className="grid-list">
-        {certs.map(({ src, alt }) => (
-          <li key={src}>
-            <div className="award-card">
-              <figure
-                className="card-banner img-holder"
-                style={{ '--width': '534', '--height': '383' } as React.CSSProperties}
-                data-tilt
+    <div className="track-record">
+      <div className="icp-header-row">
+        <div>
+          <span className="segment-kicker">VERIFIED CREDIBILITY</span>
+          <h3 className="h4 title section-title">Verified Traction.</h3>
+        </div>
+      </div>
+
+      <ul className="metrics-grid">
+        {verifiedMetrics.map((metric) => (
+          <li key={metric.id}>
+            <div className="metric-card" data-tilt>
+              <span className="metric-category">{metric.category}</span>
+              <span
+                className="metric-figure title"
+                data-count={metric.countTarget}
+                data-prefix={metric.countPrefix}
+                data-suffix={metric.countSuffix}
               >
-                <Image src={src} width={534} height={383} alt={alt} className="img-cover" />
-              </figure>
+                {metric.figure}
+              </span>
+              <h4 className="metric-title">{metric.title}</h4>
+              <p className="metric-detail">{metric.detail}</p>
             </div>
           </li>
         ))}
       </ul>
-    </>
+    </div>
   )
 }

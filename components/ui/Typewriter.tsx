@@ -4,17 +4,62 @@ import React, { useEffect, useRef } from 'react'
 
 interface Props {
   lines: string[]
+  mode?: 'stack' | 'cycle'
 }
 
-export default function Typewriter({ lines }: Props) {
+export default function Typewriter({ lines, mode = 'stack' }: Props) {
   const refs = useRef<Array<HTMLSpanElement | null>>([])
 
   useEffect(() => {
-    // Collect all pending timeout IDs so we can cancel them on cleanup.
-    // This is critical for React StrictMode, which mounts + unmounts + remounts
-    // in development; without cleanup the two effect runs race and double-type.
     const timers: ReturnType<typeof setTimeout>[] = []
-    let cancelled = false // guard: don't fire new timeouts after cleanup
+    let cancelled = false
+
+    if (mode === 'cycle') {
+      const el = refs.current[0]
+      if (!el || lines.length === 0) return
+
+      let phraseIndex = 0
+
+      const typePhrase = () => {
+        if (cancelled) return
+        const phrase = lines[phraseIndex]
+        let charIndex = 0
+        el.textContent = ''
+        el.classList.add('typing')
+        el.classList.remove('done')
+
+        const tick = () => {
+          if (cancelled) return
+          if (charIndex < phrase.length) {
+            el.textContent += phrase.charAt(charIndex)
+            charIndex++
+            timers.push(setTimeout(tick, 48))
+          } else {
+            el.classList.remove('typing')
+            el.classList.add('done')
+            timers.push(
+              setTimeout(() => {
+                if (cancelled) return
+                phraseIndex = (phraseIndex + 1) % lines.length
+                typePhrase()
+              }, 2000),
+            )
+          }
+        }
+        tick()
+      }
+
+      timers.push(setTimeout(typePhrase, 450))
+
+      return () => {
+        cancelled = true
+        timers.forEach(clearTimeout)
+        if (el) {
+          el.textContent = lines[0] ?? ''
+          el.classList.remove('typing', 'done')
+        }
+      }
+    }
 
     let currentLine = 0
 
@@ -48,7 +93,6 @@ export default function Typewriter({ lines }: Props) {
           timers.push(setTimeout(typeNextLine, 300))
         })
       } else {
-        // All lines done — pause, clear, then restart loop
         timers.push(
           setTimeout(() => {
             if (cancelled) return
@@ -65,17 +109,13 @@ export default function Typewriter({ lines }: Props) {
       }
     }
 
-    // Initial delay matches original script.js (800ms)
     timers.push(setTimeout(typeNextLine, 800))
 
     const currentRefs = refs.current
 
     return () => {
-      // Cancel every pending timer so StrictMode's double-invoke
-      // doesn't start two concurrent typing chains
       cancelled = true
       timers.forEach(clearTimeout)
-      // Reset text content so if remounted we start fresh
       currentRefs.forEach((line) => {
         if (line) {
           line.textContent = ''
@@ -83,7 +123,20 @@ export default function Typewriter({ lines }: Props) {
         }
       })
     }
-  }, [lines])
+  }, [lines, mode])
+
+  if (mode === 'cycle') {
+    return (
+      <span
+        className="typewriter-line typewriter-cycle"
+        ref={(el) => {
+          refs.current[0] = el
+        }}
+      >
+        {lines[0] ?? ''}
+      </span>
+    )
+  }
 
   return (
     <>

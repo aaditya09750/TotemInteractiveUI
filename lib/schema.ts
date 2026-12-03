@@ -1,70 +1,44 @@
-const SITE_URL = 'https://aadityag975pf.vercel.app'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://totem-tech-concept.vercel.app'
 
 /**
- * Generates a JSON-LD Person schema for the developer.
+ * Generates a JSON-LD Organization schema for Totem Tech (Totem Interactive).
  */
-export function generatePersonSchema() {
+export function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Aaditya Gunjal',
+    '@type': 'Organization',
+    name: 'Totem Tech',
+    alternateName: 'Totem Interactive',
     url: SITE_URL,
-    image: `${SITE_URL}/assets/images/p4.jpg`,
-    jobTitle: 'Full Stack Developer',
+    logo: `${SITE_URL}/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png`,
     description:
-      'Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies.',
-    sameAs: [
-      'https://github.com/aaditya09750',
-      'https://www.linkedin.com/in/aaditya9750/',
-      'https://wa.me/qr/5S6RP74BVGGDH1',
-      'https://www.instagram.com/_aadiii0975_____',
-    ],
+      'Product-minded Mumbai software lab building custom business automation, legacy digitization, high-converting websites, custom apps, and Velocity AI SaaS.',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '401 Jayram Sadan, Sunil Nagar, DNC rd',
-      addressLocality: 'Dombivli',
+      streetAddress: '1005, Shri Krishna Complex, Veera Desai Industrial Estate, Andheri West',
+      addressLocality: 'Mumbai',
       addressRegion: 'Maharashtra',
-      postalCode: '421201',
+      postalCode: '400053',
       addressCountry: 'IN',
     },
-    email: 'aadigunjal0975@gmail.com',
-    telephone: '+91 84335 09521',
-    knowsAbout: [
-      'React',
-      'Next.js',
-      'JavaScript',
-      'TypeScript',
-      'HTML',
-      'CSS',
-      'Node.js',
-      'Express',
-      'NestJS',
-      'Python',
-      'Java',
-      'C',
-      'Git',
-      'MongoDB',
-      'MySQL',
-      'Docker',
-      'Figma',
-      'Three.js',
-    ],
+    email: 'info@toteminteractive.in',
   }
 }
 
 /**
- * Generates a JSON-LD WebSite schema for the portfolio.
+ * Generates a JSON-LD WebSite schema for Totem Tech.
  */
 export function generateWebSiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Aaditya Gunjal - Full Stack Developer',
+    name: 'Totem Tech — Software Lab & Velocity AI',
     url: SITE_URL,
-    description: 'Personal portfolio of Aaditya Gunjal, Full Stack Developer.',
-    author: {
-      '@type': 'Person',
-      name: 'Aaditya Gunjal',
+    description:
+      'We build software that solves expensive business problems — Services Lab and Velocity AI SaaS.',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Totem Tech',
     },
   }
 }
@@ -86,45 +60,45 @@ export function generateBreadcrumbSchema(items: { name: string; url: string }[])
 }
 
 /**
- * Generates a JSON-LD ProfilePage schema wrapping the Person entity.
+ * Generates JSON-LD SoftwareApplication schema for Velocity (SaaS).
  */
-export function generateProfilePageSchema() {
+export function generateVelocitySchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    name: 'Aaditya Gunjal — Full Stack Developer Portfolio',
-    url: SITE_URL,
-    mainEntity: {
-      '@type': 'Person',
-      name: 'Aaditya Gunjal',
-      url: SITE_URL,
-      jobTitle: 'Full Stack Developer',
-      image: `${SITE_URL}/assets/images/p4.jpg`,
-    },
+    '@type': 'SoftwareApplication',
+    name: 'Velocity',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
     description:
-      'Personal portfolio of Aaditya Gunjal, a Full Stack Developer based in Dombivli, Mumbai, Maharashtra.',
+      'AI productivity software helping nearly 10,000 users across 32+ companies get better AI results without switching platforms or learning prompt engineering.',
+    creator: {
+      '@type': 'Organization',
+      name: 'Totem Tech',
+      url: SITE_URL,
+    },
+    url: `${SITE_URL}/#velocity`,
   }
 }
 
 /**
- * Generates JSON-LD Service schemas for offered services.
- * Service names sourced directly from data/constants.tsx.
+ * Generates JSON-LD Service schemas for Totem Tech's 5 core B2B services.
  */
 export function generateServiceSchemas() {
-  const serviceEntries = [
-    { name: 'Full Stack Development', icon: '1' },
-    { name: 'Project Management', icon: '2' },
-    { name: 'Graphic Designing', icon: '3' },
-    { name: 'Database Management', icon: '4' },
+  const serviceNames = [
+    'Business Automation',
+    'Legacy Digitization',
+    'High-Converting Websites',
+    'Custom Software & Applications',
+    'Product Development Partnerships',
   ]
 
-  return serviceEntries.map((service) => ({
+  return serviceNames.map((name) => ({
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: service.name,
+    name,
     provider: {
-      '@type': 'Person',
-      name: 'Aaditya Gunjal',
+      '@type': 'Organization',
+      name: 'Totem Tech',
       url: SITE_URL,
     },
     areaServed: {
@@ -133,27 +107,4 @@ export function generateServiceSchemas() {
     },
     url: `${SITE_URL}/#service`,
   }))
-}
-
-/**
- * Generates a JSON-LD Review schema from the existing testimonial data.
- * Uses the single real testimonial from data/constants.tsx only.
- */
-export function generateReviewSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Review',
-    author: {
-      '@type': 'Person',
-      name: 'Yash Santosh Hule',
-      jobTitle: 'Founder of BM25',
-    },
-    reviewBody:
-      'I had the pleasure of working with Aaditya on a recent project, as a full stack developer truly impressed me. They delivered clean, efficient code and seamlessly integrated both frontend and backend components. Their attention to detail, and commitment to meeting deadlines made the entire process smooth and stress-free. I highly recommend Aaditya for any web development needs!',
-    itemReviewed: {
-      '@type': 'Person',
-      name: 'Aaditya Gunjal',
-      url: SITE_URL,
-    },
-  }
 }

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const SITE_URL = 'https://aadityag975pf.vercel.app'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://totem-tech-concept.vercel.app'
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,7 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/maintenance', '/api/'],
       },
-      // AI / LLM crawlers — explicitly allowed for Generative Engine Optimization
       {
         userAgent: 'GPTBot',
         allow: '/',

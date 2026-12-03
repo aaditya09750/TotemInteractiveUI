@@ -1,58 +1,27 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { techSkills } from '@/data/constants'
-import type { IconType } from 'react-icons'
-import {
-  SiReact,
-  SiNextdotjs,
-  SiJavascript,
-  SiTypescript,
-  SiHtml5,
-  SiCss,
-  SiNodedotjs,
-  SiExpress,
-  SiNestjs,
-  SiPython,
-  SiC,
-  SiGit,
-  SiMongodb,
-  SiMysql,
-  SiDocker,
-  SiFigma,
-} from 'react-icons/si'
-import { FaJava } from 'react-icons/fa'
+import { ArrowRight, Building2, Cpu, Landmark, Rocket } from 'lucide-react'
+import { totemICPs, type ICPProfile } from '@/data/constants'
+import { navigateToFunnel } from '@/lib/funnel-bus'
+import { trackConversionEvent, trackFunnelCTA } from '@/lib/analytics'
 
-const iconMap: Record<string, IconType> = {
-  react: SiReact,
-  nextjs: SiNextdotjs,
-  javascript: SiJavascript,
-  typescript: SiTypescript,
-  html5: SiHtml5,
-  css3: SiCss,
-  nodejs: SiNodedotjs,
-  express: SiExpress,
-  nestjs: SiNestjs,
-  python: SiPython,
-  java: FaJava,
-  c: SiC,
-  git: SiGit,
-  mongodb: SiMongodb,
-  mysql: SiMysql,
-  docker: SiDocker,
-  figma: SiFigma,
+const icpIcons: Record<string, typeof Building2> = {
+  'ceo-founders': Building2,
+  'legacy-businesses': Landmark,
+  'startup-founders': Rocket,
+  'enterprise-ai': Cpu,
 }
 
 export default function SkillsTab() {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
+  const [selectedId, setSelectedId] = useState<string>(totemICPs[0].id)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
 
-    // Reduced motion: skip the observer, reveal on the next frame
-    // (deferred via rAF so we don't synchronously setState inside the effect body)
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const id = requestAnimationFrame(() => setVisible(true))
       return () => cancelAnimationFrame(id)
@@ -72,37 +41,81 @@ export default function SkillsTab() {
     return () => observer.disconnect()
   }, [])
 
-  let idx = 0
+  const activeICP = totemICPs.find((icp) => icp.id === selectedId) ?? totemICPs[0]
+
+  const handleSelectICP = (icp: ICPProfile) => {
+    setSelectedId(icp.id)
+    trackConversionEvent('segment_profile_selected', { segmentId: icp.id })
+  }
+
+  const handleICPAction = (icp: ICPProfile) => {
+    trackFunnelCTA(icp.funnelTrack, 'audience_selector', icp.funnelTopic)
+    navigateToFunnel({ track: icp.funnelTrack, topic: icp.funnelTopic })
+  }
 
   return (
-    <div className="sk" ref={ref}>
-      <h3 className="h4 title section-title">Technical Skills.</h3>
+    <div className="sk icp-panel" ref={ref}>
+      <div className="icp-header-row">
+        <div>
+          <span className="segment-kicker">TEAMS &amp; LEADERS WE PARTNER WITH</span>
+          <h3 className="h4 title section-title">Built For Decision-Makers.</h3>
+        </div>
+      </div>
 
-      <div className="sk-rows">
-        {techSkills.map(({ category, items }) => (
-          <div className="sk-row" key={category}>
-            <p className="sk-row-label">{category}</p>
+      <div className="icp-card-grid" role="tablist" aria-label="Partner organizations and teams">
+        {totemICPs.map((icp, idx) => {
+          const Icon = icpIcons[icp.id] ?? Building2
+          const isActive = icp.id === activeICP.id
+          return (
+            <button
+              key={icp.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => handleSelectICP(icp)}
+              className={`sk-tile icp-tile${visible ? ' sk-tile--in' : ''}${
+                isActive ? ' icp-tile--active' : ''
+              }`}
+              style={{ transitionDelay: `${idx * 65}ms` }}
+            >
+              <div className="sk-tile-ring" aria-hidden="true">
+                <Icon size={22} />
+              </div>
+              <span className="icp-tile-badge">{icp.badge}</span>
+              <span className="sk-tile-name icp-tile-title">{icp.title}</span>
+            </button>
+          )
+        })}
+      </div>
 
-            <div className="sk-row-items">
-              {items.map(({ label, iconKey }) => {
-                const i = idx++
-                const Icon = iconMap[iconKey]
-                return (
-                  <div
-                    key={label}
-                    className={`sk-tile${visible ? ' sk-tile--in' : ''}`}
-                    style={{ transitionDelay: `${i * 65}ms` }}
-                  >
-                    <div className="sk-tile-ring" aria-hidden="true">
-                      {Icon && <Icon />}
-                    </div>
-                    <span className="sk-tile-name">{label}</span>
-                  </div>
-                )
-              })}
-            </div>
+      <div className="icp-detail-box" role="tabpanel" aria-label={activeICP.title}>
+        <div className="icp-slim-grid">
+          <div>
+            <p className="service-inspector-block-label">Core Bottleneck</p>
+            <p className="service-inspector-copy">{activeICP.bottleneck}</p>
           </div>
-        ))}
+
+          <div>
+            <p className="service-inspector-block-label">Outcome Wanted</p>
+            <p className="service-inspector-copy">{activeICP.goal}</p>
+          </div>
+
+          <div>
+            <p className="service-inspector-block-label">How Totem Helps</p>
+            <p className="service-inspector-copy">{activeICP.solution}</p>
+          </div>
+        </div>
+
+        <div className="icp-action-row">
+          <button
+            type="button"
+            onClick={() => handleICPAction(activeICP)}
+            className="btn btn:hover"
+          >
+            <span className="span">{activeICP.ctaLabel}</span>
+            <ArrowRight size={17} aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </div>
   )

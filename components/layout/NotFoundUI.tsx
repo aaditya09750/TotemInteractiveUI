@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { Home, Mail } from 'lucide-react'
 
 /**
  * NotFoundUI Component — Statically rendered 404 error page fallback UI.
@@ -152,11 +153,11 @@ export default function NotFoundUI() {
               style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}
             >
               <span className="span">Return To Home</span>
-              <i className="fa-solid fa-house" aria-hidden />
+              <Home size={16} aria-hidden="true" />
             </Link>
 
             <a
-              href="mailto:aadigunjal0975@gmail.com"
+              href="mailto:info@toteminteractive.in"
               className="btn btn:hover"
               style={{
                 display: 'inline-flex',
@@ -166,8 +167,8 @@ export default function NotFoundUI() {
                 borderColor: 'rgba(255, 255, 255, 0.2)',
               }}
             >
-              <span className="span">Report Issue</span>
-              <i className="fa-solid fa-envelope" aria-hidden />
+              <span className="span">Contact Studio</span>
+              <Mail size={16} aria-hidden="true" />
             </a>
           </div>
         </div>

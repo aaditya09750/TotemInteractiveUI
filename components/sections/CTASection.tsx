@@ -1,14 +1,11 @@
+import CTAAction from './cta/CTAAction'
+
 export default function CTASection() {
   return (
-    <section className="section cta" aria-label="work with me">
-      <div className="container">
-        <h2 className="title h2 section-title text-center">
-          Let&#39;s Work Together On Your Next Project!
-        </h2>
-        <a href="#contact" className="btn btn:hover">
-          <span className="span">Hire Me Now</span>
-          <i className="fa-solid fa-arrow-right" aria-hidden />
-        </a>
+    <section className="section cta" aria-label="Start a project with Totem Tech">
+      <div className="container" data-reveal>
+        <h2 className="title h2 section-title text-center">Ready To Fix Leaks Or Scale AI?</h2>
+        <CTAAction />
       </div>
     </section>
   )

@@ -16,14 +16,15 @@ export default function NotFoundContent() {
         <Link href="/" className="nf-brand">
           <div className="nf-logo-box">
             <Image
-              src="/assets/images/aglogo.png"
-              alt="Aaditya Gunjal Logo"
-              width={36}
-              height={36}
+              src="/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png"
+              alt="Totem Tech Logo"
+              width={32}
+              height={38}
               className="nf-logo-img"
+              style={{ objectFit: 'contain' }}
             />
           </div>
-          <span className="nf-brand-name">Aaditya Gunjal</span>
+          <span className="nf-brand-name">Totem Tech</span>
         </Link>
 
         <div className="nf-badge">
@@ -50,20 +51,20 @@ export default function NotFoundContent() {
             <span>Return To Home</span>
             <span className="nf-arrow">→</span>
           </Link>
-          <a href="mailto:aadigunjal0975@gmail.com" className="nf-btn-secondary">
-            <span>Report Issue</span>
+          <a href="mailto:info@toteminteractive.in" className="nf-btn-secondary">
+            <span>Contact Studio</span>
           </a>
         </div>
 
         {/* Quick Links */}
         <div className="nf-quick-links">
           <span className="nf-quick-label">QUICK JUMP:</span>
-          <Link href="/#about" className="nf-quick-item">
-            About Me
-          </Link>
-          <span className="nf-dot">•</span>
           <Link href="/#service" className="nf-quick-item">
             Services
+          </Link>
+          <span className="nf-dot">•</span>
+          <Link href="/#velocity" className="nf-quick-item">
+            Velocity
           </Link>
           <span className="nf-dot">•</span>
           <Link href="/#contact" className="nf-quick-item">
@@ -74,32 +75,18 @@ export default function NotFoundContent() {
 
       {/* Footer */}
       <footer className="nf-footer">
-        <p className="nf-copy">© {new Date().getFullYear()} Aaditya Gunjal. All rights reserved.</p>
+        <p className="nf-copy">
+          © {new Date().getFullYear()} Totem Tech (Totem Interactive). All rights reserved.
+        </p>
 
         <div className="nf-socials">
           <a
-            href="https://github.com/aaditya09750"
+            href="https://toteminteractive.in/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
+            aria-label="Totem Interactive"
           >
-            <i className="fa-brands fa-github" />
-          </a>
-          <a
-            href="https://linkedin.com/in/aaditya-gunjal"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <i className="fa-brands fa-linkedin" />
-          </a>
-          <a
-            href="https://wa.me/918433509521"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
-          >
-            <i className="fa-brands fa-whatsapp" />
+            toteminteractive.in
           </a>
         </div>
       </footer>

@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Globe, Mail } from 'lucide-react'
 
 /**
  * MaintenanceUI Component — Statically rendered maintenance mode fallback UI.
@@ -126,8 +127,8 @@ export default function MaintenanceUI() {
               margin: '0 auto 36px',
             }}
           >
-            Our website is currently undergoing scheduled maintenance to optimize assets and enhance
-            performance. Please check back shortly.
+            Totem Tech is currently upgrading systems to enhance performance. Please check back
+            shortly.
           </p>
 
           {/* Action Buttons Row */}
@@ -144,16 +145,16 @@ export default function MaintenanceUI() {
             }}
           >
             <a
-              href="mailto:aadigunjal0975@gmail.com"
+              href="mailto:info@toteminteractive.in"
               className="btn btn:hover"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}
             >
-              <span className="span">Email Inquiry</span>
-              <i className="fa-solid fa-envelope" aria-hidden />
+              <span className="span">Studio Inquiry</span>
+              <Mail size={16} aria-hidden="true" />
             </a>
 
             <a
-              href="https://wa.me/918433509521"
+              href="https://toteminteractive.in/"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn:hover"
@@ -166,8 +167,8 @@ export default function MaintenanceUI() {
                 color: '#34d399',
               }}
             >
-              <span className="span">WhatsApp Connect</span>
-              <i className="fa-brands fa-whatsapp" aria-hidden />
+              <span className="span">Totem Interactive</span>
+              <Globe size={16} aria-hidden="true" />
             </a>
           </div>
         </div>

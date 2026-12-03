@@ -4,15 +4,15 @@ import SkillsTab from './SkillsTab'
 import AchievementsTab from './AchievementsTab'
 
 const aboutTabs = [
-  { key: 'about', title: 'About Me', content: <AboutMeTab /> },
-  { key: 'skillset', title: 'Skillsets', content: <SkillsTab /> },
-  { key: 'awward', title: 'Achievements', content: <AchievementsTab /> },
+  { key: 'about', title: 'Our Story', content: <AboutMeTab /> },
+  { key: 'icps', title: 'Who We Help', content: <SkillsTab /> },
+  { key: 'proof', title: 'Track Record', content: <AchievementsTab /> },
 ]
 
 export default function AboutSection() {
   return (
-    <section className="section about" aria-label="about-me" id="about">
-      <div className="container">
+    <section className="section about" aria-label="About Totem Tech" id="about">
+      <div className="container" data-reveal>
         <Tabs items={aboutTabs} />
       </div>
     </section>

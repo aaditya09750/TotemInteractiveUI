@@ -16,14 +16,15 @@ export default function MaintenanceContent() {
         <Link href="/" className="mc-brand">
           <div className="mc-logo-box">
             <Image
-              src="/assets/images/aglogo.png"
-              alt="Aaditya Gunjal Logo"
-              width={36}
-              height={36}
+              src="/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png"
+              alt="Totem Tech Logo"
+              width={32}
+              height={38}
               className="mc-logo-img"
+              style={{ objectFit: 'contain' }}
             />
           </div>
-          <span className="mc-brand-name">Aaditya Gunjal</span>
+          <span className="mc-brand-name">Totem Tech</span>
         </Link>
 
         <div className="mc-badge">
@@ -43,23 +44,24 @@ export default function MaintenanceContent() {
           {/* Central Logo Emblem */}
           <div className="mc-center-emblem">
             <Image
-              src="/assets/images/aglogo.png"
-              alt="Aaditya Gunjal Emblem"
-              width={64}
+              src="/assets/TotemAssets/totem-interactive.image.footerlogo.Woblo.png"
+              alt="Totem Tech Emblem"
+              width={54}
               height={64}
               className="mc-emblem-img"
+              style={{ objectFit: 'contain' }}
             />
           </div>
         </div>
 
         {/* Status Tag */}
-        <div className="mc-tag">PLATFORM UPGRADE V2.0</div>
+        <div className="mc-tag">TOTEM TECH LAB UPGRADE</div>
 
         {/* Headline & Description */}
-        <h1 className="mc-title">Crafting Something Extraordinary</h1>
+        <h1 className="mc-title">Shipping System Improvements</h1>
         <p className="mc-description">
-          We are currently conducting scheduled performance enhancements and architecture updates to
-          deliver an even faster, smoother portfolio experience.
+          Totem Tech is currently conducting scheduled performance enhancements and infrastructure
+          updates. We will be back online shortly.
         </p>
 
         {/* Status Cards Grid */}
@@ -91,49 +93,34 @@ export default function MaintenanceContent() {
 
         {/* Direct Action Buttons */}
         <div className="mc-btn-group">
-          <a href="mailto:aadigunjal0975@gmail.com" className="mc-btn-primary">
-            <span>Email Direct Inquiry</span>
+          <a href="mailto:info@toteminteractive.in" className="mc-btn-primary">
+            <span>Email Studio Inquiry</span>
           </a>
           <a
-            href="https://wa.me/918433509521"
+            href="https://toteminteractive.in/"
             target="_blank"
             rel="noopener noreferrer"
             className="mc-btn-secondary"
           >
-            <i className="fa-brands fa-whatsapp" />
-            <span>WhatsApp Connect</span>
+            <span>Totem Interactive</span>
           </a>
         </div>
       </main>
 
       {/* Footer */}
       <footer className="mc-footer">
-        <p className="mc-copy">© {new Date().getFullYear()} Aaditya Gunjal. All rights reserved.</p>
+        <p className="mc-copy">
+          © {new Date().getFullYear()} Totem Tech (Totem Interactive). All rights reserved.
+        </p>
 
         <div className="mc-socials">
           <a
-            href="https://github.com/aaditya09750"
+            href="https://toteminteractive.in/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
+            aria-label="Totem Interactive"
           >
-            <i className="fa-brands fa-github" />
-          </a>
-          <a
-            href="https://linkedin.com/in/aaditya-gunjal"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <i className="fa-brands fa-linkedin" />
-          </a>
-          <a
-            href="https://wa.me/918433509521"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
-          >
-            <i className="fa-brands fa-whatsapp" />
+            toteminteractive.in
           </a>
         </div>
       </footer>

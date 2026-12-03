@@ -7,12 +7,11 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { SmoothScroll, Cursor } from '@/components/layout'
 import { StructuredData } from '@/components/shared'
 import {
-  generatePersonSchema,
+  generateOrganizationSchema,
   generateWebSiteSchema,
   generateBreadcrumbSchema,
-  generateProfilePageSchema,
+  generateVelocitySchema,
   generateServiceSchemas,
-  generateReviewSchema,
 } from '@/lib/schema'
 
 const poppins = Poppins({
@@ -21,59 +20,64 @@ const poppins = Poppins({
   display: 'swap',
 })
 
-const SITE_URL = 'https://aadityag975pf.vercel.app'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://totem-tech-concept.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    template: '%s | Aaditya Gunjal',
-    default: 'Aaditya Gunjal — Full Stack Developer | React, Next.js, Mumbai',
+    template: '%s | Totem Tech',
+    default: 'Totem Tech (Totem Interactive) — Mumbai Software Lab & Velocity AI',
   },
   description:
-    'Portfolio of Aaditya Gunjal — Full Stack Developer in Dombivli, Mumbai specializing in React, Next.js, Node.js, TypeScript, and modern web technologies.',
+    'Totem Tech turns expensive business problems into high-impact digital solutions through custom automation, legacy digitization, product engineering, and Velocity AI SaaS.',
   keywords: [
-    'Aaditya Gunjal',
-    'Full Stack Developer',
-    'React Developer',
-    'Next.js Developer',
-    'Node.js Developer',
-    'TypeScript',
-    'Mumbai Developer',
-    'Dombivli',
-    'Web Developer India',
-    'Portfolio',
+    'Totem Tech',
+    'Totem Interactive',
+    'Velocity AI',
+    'Business Automation Mumbai',
+    'Legacy Digitization',
+    'Custom Software Development',
+    'Product Engineering Partner',
+    'High-Converting Websites',
+    'Software Lab India',
   ],
   alternates: {
     canonical: '/',
   },
   icons: {
-    icon: [{ url: '/assets/images/favicon.svg', type: 'image/svg+xml' }],
-    shortcut: '/assets/images/favicon.svg',
-    apple: '/assets/images/favicon.svg',
+    icon: [
+      {
+        url: '/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png',
+        type: 'image/png',
+      },
+      { url: '/assets/images/favicon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: '/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png',
+    apple: '/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png',
   },
   openGraph: {
-    title: 'Aaditya Gunjal — Full Stack Developer',
+    title: 'Totem Tech — Software That Solves Expensive Business Problems',
     description:
-      'Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies.',
+      'Mumbai-based product-minded software lab behind bespoke business transformation services and Velocity AI (~10,000 users across 32+ companies).',
     url: SITE_URL,
-    siteName: 'Aaditya Gunjal Portfolio',
+    siteName: 'Totem Tech',
     locale: 'en_IN',
     type: 'website',
     images: [
       {
-        url: '/assets/images/p4.jpg',
-        width: 600,
+        url: '/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png',
+        width: 512,
         height: 600,
-        alt: 'Aaditya Gunjal — Full Stack Developer',
+        alt: 'Totem Tech Emblem',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aaditya Gunjal — Full Stack Developer',
+    title: 'Totem Tech — Mumbai Software Lab & Velocity AI',
     description:
-      'Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies.',
-    images: ['/assets/images/p4.jpg'],
+      'Ruthless speed to results. Sustained value beyond initial impact. Services Lab & Velocity SaaS.',
+    images: ['/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png'],
   },
   robots: {
     index: true,
@@ -86,12 +90,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE',
-    other: {
-      'msvalidate.01': ['YOUR_BING_WEBMASTER_VERIFICATION_CODE'],
-    },
-  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -99,28 +97,38 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={poppins.className} suppressHydrationWarning>
       <head>
         {/* JSON-LD Structured Data */}
-        <StructuredData data={generatePersonSchema()} />
+        <StructuredData data={generateOrganizationSchema()} />
         <StructuredData data={generateWebSiteSchema()} />
-        <StructuredData data={generateProfilePageSchema()} />
-        <StructuredData data={generateReviewSchema()} />
+        <StructuredData data={generateVelocitySchema()} />
         <StructuredData data={generateBreadcrumbSchema([{ name: 'Home', url: SITE_URL }])} />
         {generateServiceSchemas().map((schema, i) => (
           <StructuredData key={`service-${i}`} data={schema} />
         ))}
 
-        {/* Favicon fallback links for strict browser caching */}
-        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
-        <link rel="shortcut icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
-
-        {/* Font Awesome 6.5.1 — used for FA brand icons (GitHub, LinkedIn, WhatsApp, Instagram) */}
+        {/* Favicon links */}
         <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          rel="icon"
+          type="image/png"
+          href="/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png"
         />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
 
-        {/* Preload hero images for LCP */}
-        <link rel="preload" as="image" href="/assets/images/hero-shape-1.png" />
-        <link rel="preload" as="image" href="/assets/images/hero-shape-2.png" />
+        {/* Preload brand emblem and global atmospheric backdrops */}
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/TotemAssets/totem-interactive.image.footerlogo.Woblo.png"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/TotemAssets/totem-interactive.image.homebg-HLFFuK5Z.Woblo.png"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/TotemAssets/totem-interactive.image.Isolation_Mode-ByFS4f0P.Woblo.png"
+        />
       </head>
       <body id="top" suppressHydrationWarning>
         <Cursor />

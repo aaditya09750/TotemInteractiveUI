@@ -1,29 +1,26 @@
-# Aaditya Gunjal — Full Stack Developer Portfolio
+# Totem Tech (Totem Interactive) — Mumbai Software Lab
 
-> Aaditya Gunjal is a Full Stack Developer based in Dombivli, Mumbai, Maharashtra, India. This portfolio showcases his technical expertise, professional services, achievements, and contact information.
+> Totem Tech (evolving from Totem Interactive) is a Mumbai-based, product-minded software lab that turns expensive business problems into high-impact digital solutions across two distinct business segments: Services and Velocity (SaaS).
 
-## About
+## Motto
+- Ruthless speed to results. Sustained value beyond initial impact.
 
-- [About Aaditya Gunjal](https://aadityag975pf.vercel.app/#about): Overview of Aaditya's background as a Full Stack Developer specializing in building, developing, and deploying robust frontend and backend systems.
+## Segment 1 — Custom Software & Transformation Services
+- Business Automation: Replacing repetitive manual processes and operational bottlenecks with reliable workflows.
+- Legacy Business Digitization: Modernizing aging operations, websites, and disconnected systems.
+- High-Converting Websites: Authoritative digital experiences built to earn credibility and convert buyers.
+- Custom Software & Applications: Software built around actual business needs instead of generic workarounds.
+- Product Development Partnerships: End-to-end engineering ownership with founders from idea to product launch.
 
-## Skills
+## Segment 2 — Velocity (SaaS)
+- Product: Velocity helps individuals and teams get better results from AI without switching platforms or learning prompt engineering.
+- Verified Traction: Nearly 10,000 users across 32+ companies, saving users thousands of hours.
 
-- [Technical Skills](https://aadityag975pf.vercel.app/#about): Frontend (React, Next.js, JavaScript, TypeScript, HTML, CSS), Backend (Node.js, Express, NestJS, Python, Java, C), Tools & Database (Git, MongoDB, MySQL, Docker, Figma).
+## Company Heritage
+- Originally built games and interactive experiences reaching nearly 200,000 downloads and collaborating with three of the world's top publishers.
 
-## Services
-
-- [Full Stack Development](https://aadityag975pf.vercel.app/#service): End-to-end web application development covering both frontend and backend.
-- [Project Management](https://aadityag975pf.vercel.app/#service): Planning, execution, and delivery of software projects.
-- [Graphic Designing](https://aadityag975pf.vercel.app/#service): Visual design and creative asset production.
-- [Database Management](https://aadityag975pf.vercel.app/#service): Database architecture, optimization, and administration.
-
-## Achievements
-
-- [Certifications & Credentials](https://aadityag975pf.vercel.app/#about): Professional certifications and achievement credentials.
-
-## Contact
-
-- [Get In Touch](https://aadityag975pf.vercel.app/#contact): Contact form, phone (+91 84335 09521), email (aadigunjal0975@gmail.com), and location (Dombivli East, Maharashtra 421201).
-- [GitHub](https://github.com/aaditya09750): Source code and open-source contributions.
-- [LinkedIn](https://www.linkedin.com/in/aaditya9750/): Professional profile and networking.
-- [Resume](https://aadityag975pf.vercel.app/cv.pdf): Downloadable CV/resume.
+## Studio & Recruitment Evaluation Contacts
+- Studio Location: 1005, Shri Krishna Complex, Veera Desai Industrial Estate, Andheri West, Mumbai 400053
+- Website: https://toteminteractive.in/
+- Public Studio Email: info@toteminteractive.in
+- Design Engineer Recruitment Evaluation Contact: Aakash Puri (careers@toteminteractive.in, aakashpuri@toteminteractive.in)

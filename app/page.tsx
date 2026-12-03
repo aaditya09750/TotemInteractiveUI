@@ -1,4 +1,4 @@
-import { Header, Preloader, Footer, Tilt } from '@/components/layout'
+import { Header, Preloader, Footer, Tilt, ScrollAnimations } from '@/components/layout'
 import {
   HeroSection,
   ServiceSection,
@@ -11,14 +11,15 @@ import {
 export default function Home() {
   return (
     <main>
-      {/* Preloader — white curtain that splits on load */}
+      {/* Initial TotemAssets video preloader with instant skip & failsafe */}
       <Preloader />
 
-      {/* Header — sticky on scroll, hamburger on mobile */}
+      {/* Sticky blurred header + top scroll progress bar */}
       <Header />
 
-      {/* Tilt effect — wires [data-tilt] elements after mount */}
+      {/* Client motion behaviors attached imperatively without wrapping Server Shells */}
       <Tilt />
+      <ScrollAnimations />
 
       <article>
         <HeroSection />

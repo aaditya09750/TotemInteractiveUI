@@ -2,37 +2,46 @@
 
 import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 /**
- * Initializes Lenis smooth scrolling with RAF loop.
- * Respects prefers-reduced-motion and cleans up on unmount.
+ * Initializes Lenis smooth scrolling synchronized with GSAP ScrollTrigger.
+ * Respects prefers-reduced-motion and cleans up listeners/ticker on unmount.
  */
 export default function useLenis() {
   const lenisRef = useRef<Lenis | null>(null)
 
   useEffect(() => {
-    // Respect user's reduced motion preference
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReducedMotion) return
 
+    gsap.registerPlugin(ScrollTrigger)
+
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 2,
+      touchMultiplier: 1.8,
       infinite: false,
     })
 
     lenisRef.current = lenis
 
-    function raf(time: number) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
+    const onLenisScroll = () => {
+      ScrollTrigger.update()
+    }
+    lenis.on('scroll', onLenisScroll)
+
+    const updateTicker = (time: number) => {
+      lenis.raf(time * 1000)
     }
 
-    const rafId = requestAnimationFrame(raf)
+    gsap.ticker.add(updateTicker)
+    gsap.ticker.lagSmoothing(0)
 
     return () => {
-      cancelAnimationFrame(rafId)
+      gsap.ticker.remove(updateTicker)
+      lenis.off('scroll', onLenisScroll)
       lenis.destroy()
       lenisRef.current = null
     }
