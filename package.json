@@ -1,6 +1,6 @@
 {
-  "name": "portfolioAG-next",
-  "version": "2.0.0",
+  "name": "totem-tech-web",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.3.4",

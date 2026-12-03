@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
-/* Custom Recoleta Font Import */
+/* Custom Recoleta Display Font Declarations */
 @import '../public/assets/font/font.css';
 
-/* Use consolidated legacy stylesheet for exact original layout */
+/* Obsidian-Emerald design tokens & responsive layout rules */
 @import '../styles/legacy.css';

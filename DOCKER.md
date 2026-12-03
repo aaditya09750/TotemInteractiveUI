@@ -1,4 +1,4 @@
-### DOCKER CONTAINERIZATION & DEPLOYMENT GUIDE (portfolioAG)
+### DOCKER CONTAINERIZATION & DEPLOYMENT GUIDE (Totem Tech)
 
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Docker Compose](https://img.shields.io/badge/Docker_Compose-v2-2496ED?style=for-the-badge&logo=docker&logoColor=white)
@@ -7,9 +7,9 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16.2.12-000000?style=for-the-badge&logo=next.js&logoColor=white)
 ![Alpine Linux](https://img.shields.io/badge/Alpine_Linux-3.21-0D597F?style=for-the-badge&logo=alpinedotlinux&logoColor=white)
 
-Comprehensive guide and command reference for containerizing, building, running, and managing the **portfolioAG** Next.js application using Docker and Docker Compose.
+Containerization and deployment command reference for the **Totem Tech (`totem-tech-web`)** Next.js application using Docker and Docker Compose.
 
-**Developer:** Aaditya Gunjal - Full Stack Developer  
+**Organization:** Totem Tech (Totem Interactive — Mumbai, India)  
 **Framework:** Next.js 16.2.12 (App Router — Standalone Production Output)  
 **Package Manager:** pnpm 12.3.4 (Corepack Enabled)
 
@@ -17,39 +17,37 @@ Comprehensive guide and command reference for containerizing, building, running,
 
 ## Core Container Features
 
-**Multi-Stage Build Pipeline** - Leverages a highly optimized 3-stage `Dockerfile` (`deps`, `builder`, `runner`) to separate dependency installation, application compilation, and production execution. Result: a minimal, ultra-fast production container image (~150MB).
+**Multi-Stage Build Pipeline** — Uses the 3-stage [Dockerfile](./Dockerfile) (`deps`, `builder`, `runner`) to separate dependency installation, production compilation, and runtime serving for a compact image footprint.
 
-**Standalone Next.js Output** - Utilizes Next.js 16 standalone server output (`output: 'standalone'`), bundling only the necessary node modules required in production, completely eliminating build-tool bloat.
+**Standalone Next.js Output** — Compiles with `output: 'standalone'` (`next.config.mjs`), shipping only the runtime server and required traces without build-time dev dependencies.
 
-**Non-Root Security Hardening** - Runs the container process under a restricted system user (`nextjs:nodejs`, GID/UID 1001) rather than root, following strict enterprise container security standards.
+**Non-Root Security Hardening** — Runs under the restricted `nextjs:nodejs` user (`UID/GID 1001`) instead of `root`.
 
-**Automated Docker Compose Workflow** - Fully configured `docker-compose.yml` for single-command orchestration, port mapping (`3000:3000`), restart policies (`unless-stopped`), and environment configuration.
-
-**WSL 2 & Cross-Platform Optimization** - Native support for Docker Desktop on Windows (WSL 2 backend), Linux, and macOS environments with zero host dependency requirements.
+**Automated Docker Compose Workflow** — Configured via [docker-compose.yml](./docker-compose.yml) for single-command container startup (`totem-tech`), port mapping (`3000:3000`), and `unless-stopped` restarts.
 
 ---
 
-## Technology Stack
+## Container Stack
 
-| Technology / Layer | Version   | Purpose in Container Setup                                        |
-| :----------------- | :-------- | :---------------------------------------------------------------- |
-| **Docker Engine**  | 29.x+     | Core containerization runtime engine                              |
-| **Docker Compose** | v2.x      | Multi-container service orchestration                             |
-| **Alpine Linux**   | 3.21      | Lightweight, security-hardened Linux base distribution            |
-| **Node.js**        | 22-alpine | JavaScript runtime environment for server components              |
-| **pnpm**           | 12.3.4    | Fast, disk-space-efficient package manager activated via Corepack |
-| **Next.js**        | 16.2.12   | App Router framework compiled into standalone production server   |
+| Technology / Layer | Version   | Purpose in Container Setup                          |
+| :----------------- | :-------- | :-------------------------------------------------- |
+| **Docker Engine**  | 24.x+     | Core containerization runtime                       |
+| **Docker Compose** | v2.x      | Single/multi-service container orchestration        |
+| **Alpine Linux**   | 3.21      | Lightweight Linux base image                        |
+| **Node.js**        | 22-alpine | Production JS server runtime                        |
+| **pnpm**           | 12.3.4    | Workspace package manager enabled via Corepack      |
+| **Next.js**        | 16.2.12   | App Router compiled to standalone production server |
 
 ---
 
 ## Multi-Stage Docker Architecture
 
-The container is constructed using a 3-tier build lifecycle defined in [Dockerfile](file:///c:/SharedData/Projects/Aaditya/portfolioAG/Dockerfile):
+Defined in [Dockerfile](./Dockerfile):
 
 ```
 ┌─────────────────────────────────────────────────────────┐
 │ Stage 1: deps (node:22-alpine)                          │
-│ ├── Enable Corepack & prepare pnpm                      │
+│ ├── Enable Corepack & prepare pnpm@12.3.4               │
 │ └── Copy package.json, pnpm-lock.yaml -> pnpm install   │
 └──────────────────────────┬──────────────────────────────┘
                            │
@@ -62,7 +60,7 @@ The container is constructed using a 3-tier build lifecycle defined in [Dockerfi
 ┌──────────────────────────▼──────────────────────────────┐
 │ Stage 3: runner (node:22-alpine) — FINAL IMAGE          │
 │ ├── Create non-root system user (nextjs:1001)           │
-│ ├── Copy standalone server & static assets from Stage 2 │
+│ ├── Copy public/, standalone server & .next/static      │
 │ └── CMD ["node", "server.js"]                           │
 └─────────────────────────────────────────────────────────┘
 ```
@@ -73,177 +71,102 @@ The container is constructed using a 3-tier build lifecycle defined in [Dockerfi
 
 ### Using Docker Compose (Recommended)
 
-The easiest way to build and run the application is via Docker Compose:
-
 ```bash
-# 1. Build and start the container in detached (background) mode
-docker compose up -d
+# Build and start in detached mode
+docker compose up -d --build
 
-# 2. View real-time container logs
+# Follow live logs
 docker compose logs -f
 
-# 3. Stop and clean up containers
+# Stop and remove containers
 docker compose down
 ```
 
-Access the application in your browser at: **[http://localhost:3000](http://localhost:3000)**
-
----
+Open **[http://localhost:3000](http://localhost:3000)** once running.
 
 ### Manual Docker CLI Workflow
 
-If you prefer building and executing images manually using the Docker CLI:
-
 ```bash
-# 1. Build the production Docker image
-docker build -t portfolio-app .
+# 1. Build production image
+docker build -t totem-tech-web .
 
-# 2. Run the container on port 3000
-docker run -d -p 3000:3000 --name portfolio-container portfolio-app
+# 2. Run container on port 3000
+docker run -d -p 3000:3000 --name totem-tech-container totem-tech-web
 
-# 3. Check container logs
-docker logs -f portfolio-container
+# 3. Tail logs
+docker logs -f totem-tech-container
 
-# 4. Stop and remove the container
-docker rm -f portfolio-container
+# 4. Stop and remove container
+docker rm -f totem-tech-container
 ```
 
 ---
 
-## Complete Docker Command Reference
+## Command Reference
 
 ### Container Operations
 
-| Command                            | Description                                                  |
-| :--------------------------------- | :----------------------------------------------------------- |
-| `docker compose up -d`             | Builds, creates, and starts the container in background mode |
-| `docker compose up -d --build`     | Forces a rebuild of the image before starting the container  |
-| `docker compose down`              | Stops and removes containers, networks, and volumes          |
-| `docker compose restart`           | Restarts the running portfolio container                     |
-| `docker compose ps`                | Displays the status of services managed by Docker Compose    |
-| `docker stop portfolio-container`  | Gracefully stops the specified container                     |
-| `docker start portfolio-container` | Starts a previously stopped container                        |
-| `docker rm -f portfolio-container` | **Forcefully stops and deletes** the container               |
+| Command                             | Description                                       |
+| :---------------------------------- | :------------------------------------------------ |
+| `docker compose up -d`              | Starts `totem-tech` service in background mode    |
+| `docker compose up -d --build`      | Rebuilds image and recreates container            |
+| `docker compose down`               | Stops and removes Compose containers and networks |
+| `docker compose restart`            | Restarts running `totem-tech` container           |
+| `docker compose ps`                 | Lists Compose container status                    |
+| `docker stop totem-tech-container`  | Gracefully stops the named container              |
+| `docker start totem-tech-container` | Starts a stopped container                        |
+| `docker rm -f totem-tech-container` | Force-stops and removes the container             |
+
+### Image & Diagnostics
+
+| Command                                   | Description                                     |
+| :---------------------------------------- | :---------------------------------------------- |
+| `docker build -t totem-tech-web .`        | Builds production image tagged `totem-tech-web` |
+| `docker rmi totem-tech-web`               | Removes local `totem-tech-web` image            |
+| `docker image inspect totem-tech-web`     | Inspects layers and metadata                    |
+| `docker logs -f totem-tech-container`     | Streams stdout/stderr logs                      |
+| `docker exec -it totem-tech-container sh` | Opens an interactive shell inside the container |
+| `docker stats`                            | Live CPU, memory, and network telemetry         |
 
 ---
 
-### Image Operations
+## Environment Variables
 
-| Command                              | Description                                                  |
-| :----------------------------------- | :----------------------------------------------------------- |
-| `docker build -t portfolio-app .`    | Builds the Docker image tagged as `portfolio-app`            |
-| `docker images`                      | Lists all Docker images currently stored on the host machine |
-| `docker rmi portfolio-app`           | Deletes the `portfolio-app` image from local storage         |
-| `docker image inspect portfolio-app` | Displays detailed metadata and layer info for the image      |
+Configure via [docker-compose.yml](./docker-compose.yml) or `-e` flags during `docker run`:
 
----
+| Variable               | Default / Example             | Description                                         |
+| :--------------------- | :---------------------------- | :-------------------------------------------------- |
+| `NODE_ENV`             | `production`                  | Sets Next.js production runtime mode                |
+| `PORT`                 | `3000`                        | Server listening port inside container              |
+| `HOSTNAME`             | `0.0.0.0`                     | Binds server to all network interfaces              |
+| `MAINTENANCE_MODE`     | `false`                       | Set `true` to rewrite site routes to `/maintenance` |
+| `NEXT_PUBLIC_SITE_URL` | `https://toteminteractive.in` | Canonical origin used in metadata, sitemap & schema |
 
-### Monitoring & Diagnostics
-
-| Command                                  | Description                                                    |
-| :--------------------------------------- | :------------------------------------------------------------- |
-| `docker compose logs -f`                 | Follows live stdout/stderr log output from Docker Compose      |
-| `docker logs -f portfolio-container`     | Follows live stdout/stderr log output for a specific container |
-| `docker exec -it portfolio-container sh` | Opens an interactive Linux shell inside the container          |
-| `docker stats`                           | Shows real-time CPU, Memory, and Network usage statistics      |
-| `docker info`                            | Displays system-wide Docker engine and WSL 2 configuration     |
-
----
-
-### System Maintenance & Cleanup
-
-| Command                               | Description                                                                 |
-| :------------------------------------ | :-------------------------------------------------------------------------- |
-| `docker builder prune -f`             | Cleans up temporary build cache to free disk space                          |
-| `docker image prune -f`               | Removes dangling (unnamed) images                                           |
-| `docker system prune -a --volumes -f` | **Deep Clean**: Deletes all unused images, stopped containers, and networks |
-
----
-
-## Configuration & Environment Variables
-
-Environment variables are passed into the container via [docker-compose.yml](file:///c:/SharedData/Projects/Aaditya/portfolioAG/docker-compose.yml) or specified during `docker run`:
-
-| Variable           | Default Value | Description                                           |
-| :----------------- | :------------ | :---------------------------------------------------- |
-| `NODE_ENV`         | `production`  | Sets Next.js runtime mode to production optimization  |
-| `PORT`             | `3000`        | Port served inside the container                      |
-| `HOSTNAME`         | `0.0.0.0`     | Binds server to listen on all IPv4 network interfaces |
-| `MAINTENANCE_MODE` | `false`       | Toggles application-wide maintenance banner           |
-
-### Example: Running with Custom Environment Variables
+### Maintenance Preview Example
 
 ```bash
 docker run -d \
   -p 8080:3000 \
   -e NODE_ENV=production \
   -e MAINTENANCE_MODE=true \
-  --name portfolio-maintenance \
-  portfolio-app
+  --name totem-tech-maintenance \
+  totem-tech-web
 ```
 
 ---
 
-## Troubleshooting & FAQ
+## Troubleshooting & Verification
 
-### Issue 1: Port 3000 Conflict (`port is already allocated`)
-
-If another application is using port 3000 on your machine:
+### Alternate Host Port (`8080`)
 
 ```bash
-# Map container port 3000 to host port 8080 instead
-docker run -d -p 8080:3000 --name portfolio-container portfolio-app
+docker run -d -p 8080:3000 --name totem-tech-container totem-tech-web
 ```
 
-Access the application at `http://localhost:8080`.
-
----
-
-### Issue 2: Docker Desktop Engine Hung on Windows
-
-If Docker Desktop becomes unresponsive or named pipes fail:
-
-```cmd
-wsl --shutdown
-taskkill /F /IM "Docker Desktop.exe" /T
-"C:\Users\Admin\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe"
-```
-
----
-
-### Issue 3: Rebuilding After Code Updates
-
-If changes made to React components or Next.js pages do not appear in the container:
+### Health Checks
 
 ```bash
-# Force a clean rebuild bypassing cached layers
-docker compose up -d --build
+curl -I http://localhost:3000
+docker ps --filter "name=totem-tech"
+docker logs totem-tech-container
 ```
-
----
-
-## Verification Protocol
-
-To verify that your Docker container is functioning properly:
-
-1. **HTTP Response Check**:
-
-   ```bash
-   curl -I http://localhost:3000
-   ```
-
-   _Expected Output:_ `HTTP/1.1 200 OK`
-
-2. **Container Status Check**:
-
-   ```bash
-   docker ps --filter "name=portfolio"
-   ```
-
-   _Expected Output:_ Status `Up X minutes`
-
-3. **Log Audit**:
-   ```bash
-   docker logs portfolio-container
-   ```
-   _Expected Output:_ `▲ Next.js 16.2.12` `Ready in Xms` `Listening on http://0.0.0.0:3000`

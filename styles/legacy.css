@@ -1,7 +1,7 @@
 /*
-  Legacy combined CSS for Next app
-  Concatenated from original project's variables, base, components, layout, globe, responsive
-  Paths to assets assume they live under /assets/
+  Totem Tech Design System & Component Stylesheet
+  Obsidian-Emerald tokens, layout choreography, and responsive rules
+  Static assets assume /assets/ public mount path
 */
 
 /* ----------------------------------
@@ -1620,12 +1620,6 @@ textarea.input-field {
   gap: 20px;
 }
 
-.copyright {
-  flex-grow: 1;
-  font-family: var(--fontFamily-recoleta);
-  font-size: clamp(1.2rem, 4vw, var(--fontSize-6));
-}
-
 .back-top-btn .span {
   display: none;
 }
@@ -3019,7 +3013,7 @@ textarea.contact-textarea {
 .contact-link-line:hover {
   color: var(--text-white);
 }
-.contact-assignment-note {
+.contact-desk-note {
   font-size: 1.15rem;
   color: hsla(0, 0%, 100%, 0.45);
   margin-block-start: 6px;
@@ -3057,7 +3051,7 @@ textarea.contact-textarea {
   will-change: transform, opacity;
 }
 
-/* Footer & Strategy Drawer */
+/* Footer Layout */
 .footer-left {
   display: flex;
   flex-direction: column;
@@ -3077,124 +3071,6 @@ textarea.contact-textarea {
 }
 .footer-anchor:hover {
   color: var(--text-white);
-}
-.strategy-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border: 1px solid var(--accent-emerald-border);
-  border-radius: var(--radius-pill);
-  background: var(--accent-emerald-soft);
-  color: var(--accent-emerald);
-  font-size: 1.2rem;
-  transition: background-color var(--transition-1);
-}
-.strategy-trigger:hover {
-  background: hsla(142, 85%, 52%, 0.22);
-}
-.strategy-backdrop {
-  position: fixed;
-  inset: 0;
-  background: hsla(0, 0%, 0%, 0.82);
-  backdrop-filter: blur(6px);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  z-index: 9999;
-}
-.strategy-modal {
-  width: 100%;
-  max-width: 780px;
-  max-height: 85vh;
-  overflow-y: auto;
-  background: var(--bg-smoky-black);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 28px;
-}
-.strategy-modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  padding-block-end: 18px;
-  border-block-end: 1px solid var(--border-eerie-black);
-}
-.strategy-kicker {
-  font-size: 1.05rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  color: var(--accent-emerald);
-  margin-block-end: 4px;
-}
-.strategy-close-btn {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--border-eerie-black);
-  border-radius: 8px;
-  color: var(--text-white);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.strategy-modal-body {
-  display: grid;
-  gap: 22px;
-  margin-block-start: 20px;
-}
-.strategy-block-title {
-  font-size: 1.15rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: hsla(0, 0%, 100%, 0.5);
-  margin-block-end: 6px;
-}
-.strategy-copy {
-  font-size: 1.45rem;
-  color: var(--text-white);
-}
-.strategy-funnels {
-  display: grid;
-  gap: 16px;
-}
-@media (min-width: 768px) {
-  .strategy-funnels {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.strategy-funnel-card {
-  border: 1px solid var(--border-eerie-black);
-  border-radius: 12px;
-  padding: 18px;
-  background: hsla(0, 0%, 0%, 0.45);
-}
-.strategy-flow {
-  font-size: 1.3rem;
-  color: var(--accent-emerald);
-  margin-block: 8px 12px;
-}
-.strategy-metrics-label {
-  font-size: 1.15rem;
-  color: hsla(0, 0%, 100%, 0.55);
-  margin-block-end: 6px;
-}
-.strategy-list {
-  display: grid;
-  gap: 6px;
-  font-size: 1.3rem;
-  color: var(--text-light-gray);
-}
-.strategy-list li {
-  position: relative;
-  padding-inline-start: 14px;
-}
-.strategy-list li::before {
-  content: '·';
-  position: absolute;
-  left: 0;
-  color: var(--accent-emerald);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3524,32 +3400,11 @@ textarea.contact-textarea {
   }
 }
 
-/* Footer Brand Row & Strategy Artifact Plate */
+/* Footer Brand Row */
 .footer-brand-row {
   margin-block-end: 4px;
 }
 .footer-copy {
   font-size: 1.25rem;
   color: hsla(0, 0%, 100%, 0.48);
-}
-.strategy-artifact-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.strategy-artifact-badge {
-  width: 72px;
-  height: 48px;
-  border-radius: 10px;
-  background: #f4f4f5;
-  border: 1px solid var(--accent-emerald-border);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-.strategy-artifact-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }

@@ -129,78 +129,6 @@ export const showcaseChapters: ShowcaseChapter[] = [
   },
 ]
 
-/* ─── Segment One: Services (5 Core Pillars) ──────────────────────── */
-
-export interface TotemService {
-  id: string
-  number: string
-  iconName: 'workflow' | 'layers' | 'compass' | 'cpu' | 'rocket'
-  title: string
-  hook: string
-  leak: string
-  fix: string
-  outcome: string
-  ctaLabel: string
-}
-
-export const totemServices: TotemService[] = [
-  {
-    id: 'business-automation',
-    number: '01',
-    iconName: 'workflow',
-    title: 'Business Automation',
-    hook: 'Eliminate manual bottlenecks',
-    leak: 'Teams lose hours daily to repetitive tasks and disconnected internal workflows.',
-    fix: 'We map operational bottlenecks and engineer reliable custom automation.',
-    outcome: 'Faster execution and lower overhead without adding headcount.',
-    ctaLabel: 'Automate Workflows',
-  },
-  {
-    id: 'legacy-digitization',
-    number: '02',
-    iconName: 'layers',
-    title: 'Legacy Digitization',
-    hook: 'Modernize outdated systems',
-    leak: 'Aging tools, spreadsheets, and outdated websites slow down established teams.',
-    fix: 'We upgrade legacy systems into modern digital infrastructure without disruption.',
-    outcome: 'Faster operations and a sharper experience for staff and buyers.',
-    ctaLabel: 'Modernize Systems',
-  },
-  {
-    id: 'high-converting-websites',
-    number: '03',
-    iconName: 'compass',
-    title: 'High-Converting Websites',
-    hook: 'Turn traffic into pipeline',
-    leak: 'Weak positioning and dated UX fail to earn buyer trust or capture demand.',
-    fix: 'We ship authoritative, conversion-focused digital experiences with clear journeys.',
-    outcome: 'Stronger brand credibility and higher qualified lead conversion.',
-    ctaLabel: 'Upgrade Website',
-  },
-  {
-    id: 'custom-software',
-    number: '04',
-    iconName: 'cpu',
-    title: 'Custom Software & Apps',
-    hook: 'Built around your workflow',
-    leak: 'Generic SaaS forces growing businesses into clunky, expensive workarounds.',
-    fix: 'We engineer bespoke applications tailored directly around your business logic.',
-    outcome: 'Software that fits your actual operations cleanly and scales.',
-    ctaLabel: 'Scope Custom Build',
-  },
-  {
-    id: 'product-partnerships',
-    number: '05',
-    iconName: 'rocket',
-    title: 'Product Partnerships',
-    hook: 'Idea-to-launch ownership',
-    leak: 'Founders lack dependable technical leadership to move from concept to product.',
-    fix: 'We partner end-to-end—making product decisions and shipping production builds.',
-    outcome: 'Faster market launch with senior engineering ownership.',
-    ctaLabel: 'Partner With Us',
-  },
-]
-
 /* ─── Segment Two: Velocity (SaaS Product) ────────────────────────── */
 
 export interface VelocityTractionItem {
@@ -472,29 +400,4 @@ export const totemContact = {
     note: 'Aakash Puri — Founder & Engineering Talent Desk.',
     emails: ['aakashpuri@toteminteractive.in', 'careers@toteminteractive.in'],
   },
-}
-
-/* ─── Strategy & Validation Drawer (For Loom & Review) ────────────── */
-
-export const assignmentStrategy = {
-  positioning:
-    'Totem is a product-minded software lab turning expensive business problems into high-impact digital solutions.',
-  funnelSummary: [
-    {
-      name: 'Funnel A — Services (B2B)',
-      flow: 'Hero / Services / ICPs 1–3 → Problem Form → Discovery Call',
-      metrics: ['Services CTA clicks', 'Pillar & ICP selection', 'Qualified enquiries'],
-    },
-    {
-      name: 'Funnel B — Velocity (SaaS)',
-      flow: 'Hero / Velocity / ICP 4 → Workflow Proof → Demo Request',
-      metrics: ['Velocity CTA clicks', 'Comparison toggle', 'Demo conversions'],
-    },
-  ],
-  itemsToValidate: [
-    'Highest-margin service & top-priority ICP',
-    'Cleared client case studies, logos & publisher names',
-    'Exact Velocity features, pricing & live signup URL',
-    'Official public sales inbox & booking flow',
-  ],
 }

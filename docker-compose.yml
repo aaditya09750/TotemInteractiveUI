@@ -1,5 +1,6 @@
 services:
-  portfolio:
+  totem-tech:
+    container_name: totem-tech-web
     build:
       context: .
       dockerfile: Dockerfile
@@ -7,5 +8,7 @@ services:
       - '3000:3000'
     environment:
       - NODE_ENV=production
+      - HOSTNAME=0.0.0.0
+      - PORT=3000
       - MAINTENANCE_MODE=false
     restart: unless-stopped

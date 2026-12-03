@@ -4,21 +4,21 @@
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 2.x.x   | :white_check_mark: |
-| 1.x.x   | :x:                |
+| 3.x.x   | :white_check_mark: |
+| 2.x.x   | :x:                |
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in this project, please report it responsibly:
+If you discover a security vulnerability in the Totem Tech web platform, please report it responsibly:
 
-1. **Email**: Send a detailed report to **aadigunjal0975@gmail.com**
-2. **Do NOT** open a public GitHub issue for security vulnerabilities
-3. Include steps to reproduce the vulnerability
-4. Allow reasonable time for a fix before public disclosure
+1. **Email**: Send a detailed report to **info@toteminteractive.in**
+2. **Do NOT** open a public issue for undisclosed security vulnerabilities
+3. Include steps to reproduce the issue and any relevant request/response details
+4. Allow reasonable time for triage and remediation before public disclosure
 
 ## Security Headers
 
-This project implements the following security headers via `next.config.mjs`:
+This project enforces the following response headers via `next.config.mjs`:
 
 | Header                      | Value                                          |
 | --------------------------- | ---------------------------------------------- |
@@ -30,4 +30,4 @@ This project implements the following security headers via `next.config.mjs`:
 
 ## Dependencies
 
-All dependencies are regularly audited. Run `pnpm audit` to check for known vulnerabilities.
+Run `pnpm audit` regularly to inspect dependencies for known vulnerabilities.

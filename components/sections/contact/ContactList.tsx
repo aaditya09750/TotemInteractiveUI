@@ -53,7 +53,7 @@ export default function ContactList() {
               </a>
             ))}
           </div>
-          <p className="contact-assignment-note">{totemContact.leadershipDesk.note}</p>
+          <p className="contact-desk-note">{totemContact.leadershipDesk.note}</p>
         </div>
       </li>
     </ul>

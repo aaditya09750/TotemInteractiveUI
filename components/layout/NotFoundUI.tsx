@@ -173,38 +173,30 @@ export default function NotFoundUI() {
           </div>
         </div>
 
-        {/* Decorative Background Wavy Shapes matching hero */}
+        {/* Ambient Totem Tech topographic & radial backdrops */}
         <Image
-          src="/assets/images/hero-shape-1.png"
-          width={559}
-          height={232}
+          src="/assets/TotemAssets/totem-interactive.image.homebg-HLFFuK5Z.Woblo.png"
+          fill
           alt=""
           aria-hidden
           priority
-          className="shape shape-1"
           style={{
-            position: 'absolute',
-            top: '10%',
-            left: '5%',
+            objectFit: 'cover',
             pointerEvents: 'none',
-            opacity: 0.4,
+            opacity: 0.25,
             zIndex: 1,
           }}
         />
         <Image
-          src="/assets/images/hero-shape-2.png"
-          width={1358}
-          height={497}
+          src="/assets/TotemAssets/totem-interactive.image.Isolation_Mode-ByFS4f0P.Woblo.png"
+          fill
           alt=""
           aria-hidden
           priority
-          className="shape shape-2"
           style={{
-            position: 'absolute',
-            bottom: '5%',
-            right: '5%',
+            objectFit: 'cover',
             pointerEvents: 'none',
-            opacity: 0.4,
+            opacity: 0.14,
             zIndex: 1,
           }}
         />

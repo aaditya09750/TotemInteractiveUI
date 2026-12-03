@@ -1,24 +1,24 @@
-# Contributing to portfolioAG
+# Contributing to Totem Tech Web Platform
 
-Thank you for your interest in contributing! This guide covers the development workflow and standards.
+Thank you for contributing to `totem-tech-web`! This guide covers local development, commit standards, and pull request checks.
 
 ## Prerequisites
 
 - **Node.js**: v22+ (see `.nvmrc`)
-- **pnpm**: v11+ (specified in `packageManager` field)
+- **pnpm**: v12.3.4 (pinned via the `packageManager` field)
 - **Docker**: v20+ (optional — for containerized deployment)
 
 ## Getting Started
 
 ```bash
 # Clone the repository
-git clone https://github.com/aaditya09750/portfolioAG.git
-cd portfolioAG
+git clone <totem-tech-repo-url> totem-tech-web
+cd totem-tech-web
 
 # Install dependencies
 pnpm install
 
-# Start development server
+# Start development server with Turbopack
 pnpm dev:turbo
 ```
 
@@ -40,7 +40,7 @@ pnpm dev:turbo
 
 ### Commit Messages
 
-This project enforces [Conventional Commits](https://www.conventionalcommits.org/) via commitlint. All commit messages must follow this format:
+This project enforces [Conventional Commits](https://www.conventionalcommits.org/) via commitlint:
 
 ```
 type(scope): description
@@ -51,29 +51,29 @@ type(scope): description
 **Examples**:
 
 ```bash
-feat(skills): add Docker icon to tools section
-fix(fonts): correct Recoleta path casing for Linux
-docs(readme): update setup instructions
-refactor(layout): extract header into separate component
+feat(showcase): refine 5-chapter pinned rotator transitions
+fix(ui): sync scroll progress bar to full document height
+docs(readme): align architecture docs with Totem Tech platform
+refactor(contact): streamline dual-track funnel routing
 ```
 
 ### Pre-commit Hooks
 
-Husky automatically runs the following on every commit:
+Husky runs `lint-staged` before every commit:
 
 1. **ESLint** — Lints and auto-fixes staged `.ts` and `.tsx` files
-2. **Prettier** — Formats staged files
+2. **Prettier** — Formats staged `.ts`, `.tsx`, `.json`, `.md`, and `.css` files
 
 ### Code Style
 
-- **TypeScript**: Strict mode enabled (`strict: true`)
+- **TypeScript**: Strict mode enabled (`strict: true`, zero `any`)
 - **Formatting**: Prettier (no semicolons, single quotes, trailing commas)
-- **Linting**: ESLint with React Hooks, JSX A11y, and Prettier integration
+- **Linting**: ESLint 9 flat config with React Hooks, JSX A11y, and Prettier integration
 
 ## Pull Request Process
 
-1. Create a feature branch from `main`
-2. Make your changes following the code style guidelines
-3. Ensure `pnpm check` passes
-4. Ensure `pnpm build` succeeds
-5. Submit a PR with a clear description of changes
+1. Create a focused branch from `main`
+2. Follow the guidelines in `AGENTS.md` (Server-First RSC, `pnpm`, Obsidian-Emerald tokens)
+3. Ensure `pnpm check` passes without warnings
+4. Ensure `pnpm build` succeeds cleanly
+5. Open a PR summarizing visual/behavioral changes clearly

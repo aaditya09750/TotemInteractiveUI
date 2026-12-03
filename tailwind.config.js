@@ -7,20 +7,21 @@ const config = {
     './data/**/*.{ts,tsx}',
   ],
 
-  // We rely primarily on global CSS variables (legacy.css) for visual fidelity.
-  // The theme extension here exposes the same design tokens as Tailwind utilities
-  // so future components can use e.g. `text-portfolio-white` or `font-recoleta`.
+  // We rely primarily on global CSS variables (styles/legacy.css) for visual fidelity.
+  // The theme extension here exposes matching design tokens as Tailwind utilities
+  // so future components can use e.g. `text-totem-white` or `font-recoleta`.
   theme: {
     extend: {
-      // ── Colors (mirror CSS custom properties exactly) ──────────────────
+      // ── Colors (mirror CSS custom properties) ─────────────────────────
       colors: {
-        'portfolio-white': 'hsla(0,   0%,  100%, 1)',
-        'portfolio-light-gray': 'hsla(240, 1%,   83%, 1)',
-        'portfolio-jet': 'hsla(0,   0%,   18%, 1)',
-        'portfolio-eerie': 'hsla(0,   0%,   13%, 1)',
-        'portfolio-rich-black': 'hsla(229, 23%,   9%, 1)',
-        'portfolio-smoky': 'hsla(0,   0%,    6%, 1)',
-        'portfolio-black': 'hsla(0,   0%,    0%, 1)',
+        'totem-white': 'hsla(0,   0%,  100%, 1)',
+        'totem-light-gray': 'hsla(240, 1%,   83%, 1)',
+        'totem-jet': 'hsla(0,   0%,   18%, 1)',
+        'totem-eerie': 'hsla(0,   0%,   13%, 1)',
+        'totem-rich-black': 'hsla(229, 23%,   9%, 1)',
+        'totem-smoky': 'hsla(0,   0%,    6%, 1)',
+        'totem-black': 'hsla(0,   0%,    0%, 1)',
+        'totem-emerald': 'hsla(142, 82%,  56%, 1)',
       },
 
       // ── Font families ──────────────────────────────────────────────────
