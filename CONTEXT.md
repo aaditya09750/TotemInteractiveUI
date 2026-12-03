@@ -186,7 +186,7 @@ totem-tech-web/
 ### B. Environment Variables ([.env.example](./.env.example))
 
 - `MAINTENANCE_MODE`: Set `"true"` to rewrite requests via [proxy.ts](./proxy.ts) to `/maintenance` (`Retry-After: 3600`).
-- `NEXT_PUBLIC_SITE_URL`: Canonical base URL (defaults to `https://toteminteractive.in`).
+- `NEXT_PUBLIC_SITE_URL`: Canonical base URL (defaults to `https://totem-interactive.vercel.app`).
 - `NEXT_PUBLIC_WEB3FORMS_KEY`: Access key used by [ContactForm.tsx](./components/sections/contact/ContactForm.tsx).
 
 ---

@@ -134,13 +134,13 @@ docker rm -f totem-tech-container
 
 Configure via [docker-compose.yml](./docker-compose.yml) or `-e` flags during `docker run`:
 
-| Variable               | Default / Example             | Description                                         |
-| :--------------------- | :---------------------------- | :-------------------------------------------------- |
-| `NODE_ENV`             | `production`                  | Sets Next.js production runtime mode                |
-| `PORT`                 | `3000`                        | Server listening port inside container              |
-| `HOSTNAME`             | `0.0.0.0`                     | Binds server to all network interfaces              |
-| `MAINTENANCE_MODE`     | `false`                       | Set `true` to rewrite site routes to `/maintenance` |
-| `NEXT_PUBLIC_SITE_URL` | `https://toteminteractive.in` | Canonical origin used in metadata, sitemap & schema |
+| Variable               | Default / Example                      | Description                                         |
+| :--------------------- | :------------------------------------- | :-------------------------------------------------- |
+| `NODE_ENV`             | `production`                           | Sets Next.js production runtime mode                |
+| `PORT`                 | `3000`                                 | Server listening port inside container              |
+| `HOSTNAME`             | `0.0.0.0`                              | Binds server to all network interfaces              |
+| `MAINTENANCE_MODE`     | `false`                                | Set `true` to rewrite site routes to `/maintenance` |
+| `NEXT_PUBLIC_SITE_URL` | `https://totem-interactive.vercel.app` | Canonical origin used in metadata, sitemap & schema |
 
 ### Maintenance Preview Example
 

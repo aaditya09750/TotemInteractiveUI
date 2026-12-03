@@ -21,6 +21,7 @@
 
 ## Studio & Recruitment Evaluation Contacts
 - Studio Location: 1005, Shri Krishna Complex, Veera Desai Industrial Estate, Andheri West, Mumbai 400053
-- Website: https://toteminteractive.in/
+- Live Web Platform: https://totem-interactive.vercel.app/
+- Studio Website: https://toteminteractive.in/
 - Public Studio Email: info@toteminteractive.in
 - Design Engineer Recruitment Evaluation Contact: Aakash Puri (careers@toteminteractive.in, aakashpuri@toteminteractive.in)

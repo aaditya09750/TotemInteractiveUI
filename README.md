@@ -186,7 +186,8 @@ totem-tech-web/
 ## Studio Contact & Ownership
 
 - **Studio HQ:** 1005, Shri Krishna Complex, Veera Desai Ind. Estate, Andheri West, Mumbai 400053
-- **Website:** [https://toteminteractive.in/](https://toteminteractive.in/)
+- **Live Deployment:** [https://totem-interactive.vercel.app/](https://totem-interactive.vercel.app/)
+- **Studio Website:** [https://toteminteractive.in/](https://toteminteractive.in/)
 - **Studio Email:** [info@toteminteractive.in](mailto:info@toteminteractive.in)
 - **Talent Desk:** Aakash Puri — [aakashpuri@toteminteractive.in](mailto:aakashpuri@toteminteractive.in), [careers@toteminteractive.in](mailto:careers@toteminteractive.in)
 

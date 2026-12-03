@@ -25,7 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Rebalanced global **Poppins** font weights (`300`/`400`/`500`) wired via `--font-poppins` CSS variable with dark-mode font smoothing, while keeping **Recoleta** display headings locked at `400`
 - Upgraded dependencies to React `19.3.1`, GSAP `3.15.1`, Lenis `1.3.30`, Lucide React `1.86.0`, Tailwind CSS `4.3.5`, and pnpm `12.3.4`
 - Standardized UI iconography on `lucide-react` and design tokens on Obsidian + Totem Emerald (`--accent-emerald`)
-- Replaced starter package identifiers, container service names, canonical domain fallbacks (`https://toteminteractive.in`), and `404` / `/maintenance` graphics cleanly with Totem Tech equivalents
+- Replaced starter package identifiers, container service names, canonical domain fallbacks (`https://totem-interactive.vercel.app`), and `404` / `/maintenance` graphics cleanly with Totem Tech equivalents
 
 ### Removed
 

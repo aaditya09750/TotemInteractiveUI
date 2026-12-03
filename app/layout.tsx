@@ -21,7 +21,7 @@ const poppins = Poppins({
   variable: '--font-poppins',
 })
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://toteminteractive.in'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://totem-interactive.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
