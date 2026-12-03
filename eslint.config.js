@@ -19,8 +19,22 @@ const eslintConfig = [
     rules: {
       // React 19 does not require React in scope
       'react/react-in-jsx-scope': 'off',
-      // Allow unused vars prefixed with _
+    },
+  },
+  {
+    files: ['**/*.{js,mjs,cjs}'],
+    rules: {
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+    },
+  },
+  {
+    files: ['**/*.{ts,tsx}'],
+    rules: {
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
     },
   },
 ]

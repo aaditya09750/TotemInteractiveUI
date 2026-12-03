@@ -89,7 +89,7 @@ export default function Globe() {
     const init = async () => {
       const threeModule = await import('three')
       THREE = threeModule
-      const oc = await import('three/examples/jsm/controls/OrbitControls')
+      const oc = await import('three/examples/jsm/controls/OrbitControls.js')
       OrbitControls = oc.OrbitControls
       gsap = (await import('gsap')).gsap
 
