@@ -36,9 +36,9 @@ export default function ScrollAnimations() {
     let refreshRaf = 0
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // 1. Top reading progress hairline
-      const progressEl = document.querySelector<HTMLElement>('[data-scroll-progress]')
-      if (progressEl) {
+      // 1. Top reading progress hairline (both desktop & mobile shells)
+      const progressEls = gsap.utils.toArray<HTMLElement>('[data-scroll-progress]')
+      progressEls.forEach((progressEl) => {
         gsap.fromTo(
           progressEl,
           { scaleX: 0 },
@@ -53,7 +53,7 @@ export default function ScrollAnimations() {
             },
           },
         )
-      }
+      })
 
       // 2. Hero above-the-fold opening choreography
       const heroEls = gsap.utils.toArray<HTMLElement>('[data-hero-enter]')

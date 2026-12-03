@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 /**
  * Initializes Lenis smooth scrolling synchronized with GSAP ScrollTrigger.
- * Respects prefers-reduced-motion and cleans up listeners/ticker on unmount.
+ * Exposes `window.__lenis` for navbar smooth scroll and menu scroll locking.
  */
 export default function useLenis() {
   const lenisRef = useRef<Lenis | null>(null)
@@ -26,6 +26,7 @@ export default function useLenis() {
     })
 
     lenisRef.current = lenis
+    window.__lenis = lenis
 
     const onLenisScroll = () => {
       ScrollTrigger.update()
@@ -43,6 +44,9 @@ export default function useLenis() {
       gsap.ticker.remove(updateTicker)
       lenis.off('scroll', onLenisScroll)
       lenis.destroy()
+      if (window.__lenis === lenis) {
+        delete window.__lenis
+      }
       lenisRef.current = null
     }
   }, [])

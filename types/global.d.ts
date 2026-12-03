@@ -1,3 +1,11 @@
+import type Lenis from 'lenis'
+
+declare global {
+  interface Window {
+    __lenis?: Lenis
+  }
+}
+
 // Global declarations for non-TS assets and third-party modules without types
 declare module '*.css'
 declare module '*.scss'
