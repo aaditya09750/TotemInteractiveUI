@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Totem Tech — Business Positioning, Experience Strategy & Conversion Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    @font-face {
+      font-family: 'Recoleta';
+      src: url('../public/assets/font/recoleta/recoleta-regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Recoleta';
+      src: url('../public/assets/font/recoleta/recoleta-medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-black: #000000;
+      --bg-smoky: #0f0f0f;
+      --bg-card: #080a09;
+      --bg-eerie: #212121;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent-emerald: #35eb77;
+      --accent-emerald-bright: #5ff294;
+      --accent-emerald-soft: rgba(29, 237, 105, 0.12);
+      --accent-emerald-border: rgba(29, 237, 105, 0.36);
+      --accent-amber-soft: rgba(245, 158, 11, 0.12);
+      --accent-amber-border: rgba(245, 158, 11, 0.35);
+      --accent-amber: #fbbf24;
+      --text-white: #ffffff;
+      --text-body: #d3d3d4;
+      --text-muted: rgba(255, 255, 255, 0.58);
+      --surface-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      --surface-emerald: linear-gradient(160deg, rgba(29, 237, 105, 0.13) 0%, rgba(255, 255, 255, 0.015) 100%);
+      --font-display: 'Recoleta', Georgia, serif;
+      --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: 297mm 167mm;
+      margin: 0;
+    }
+
+    html,
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 10px;
+      line-height: 1.5;
+      color: var(--text-body);
+      background: #000000;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    @media screen {
+      body {
+        background: #050706;
+        padding: 24px 0 48px;
+      }
+      .slide {
+        margin: 0 auto 24px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.09);
+      }
+    }
+
+    @media print {
+      body {
+        background: #000000;
+        padding: 0;
+      }
+      .slide {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    .slide {
+      position: relative;
+      width: 297mm;
+      height: 167mm;
+      overflow: hidden;
+      background-color: var(--bg-black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 9mm 13mm 8mm;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Atmospheric backgrounds mirroring the live website */
+    .slide-bg-topo {
+      position: absolute;
+      inset: 0;
+      background-image: url('../public/assets/TotemAssets/totem-interactive.image.Isolation_Mode-ByFS4f0P.Woblo.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.055;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide-bg-aura {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(29, 237, 105, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(29, 237, 105, 0.06) 0%, transparent 42%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    /* Running Slide Header */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 3.5mm;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .brand-lockup img {
+      width: 18px;
+      height: 21px;
+      object-fit: contain;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      color: var(--text-white);
+      font-weight: 400;
+    }
+
+    .brand-divider {
+      color: rgba(255, 255, 255, 0.25);
+      margin: 0 6px;
+      font-size: 11px;
+    }
+
+    .slide-section-label {
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .page-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 10px;
+      border-radius: 500px;
+      border: 1px solid var(--accent-emerald-border);
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+    }
+
+    /* Main Slide Content Area */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 4.5mm 0 2.5mm;
+      min-height: 0;
+    }
+
+    /* Running Slide Footer */
+    .slide-bottom {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2.8mm;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 9px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .slide-bottom a {
+      color: var(--accent-emerald);
+      text-decoration: none;
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      bottom: -8mm;
+      width: 100%;
+      height: 2.5px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-emerald) 0%, #86efac 100%);
+    }
+
+    /* Typography */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+      margin-bottom: 4px;
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--accent-emerald-border);
+      background: var(--accent-emerald-soft);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+    }
+
+    .pill-amber {
+      border-color: var(--accent-amber-border);
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .h1-cover {
+      font-family: var(--font-display);
+      font-size: 56px;
+      line-height: 1.03;
+      color: var(--text-white);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .h2-slide {
+      font-family: var(--font-display);
+      font-size: 27px;
+      line-height: 1.14;
+      color: var(--text-white);
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .h3-card {
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 1.2;
+      color: var(--text-white);
+      font-weight: 400;
+    }
+
+    .h4-sub {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      line-height: 1.25;
+      color: var(--text-white);
+      font-weight: 400;
+    }
+
+    .accent {
+      color: var(--accent-emerald);
+    }
+
+    .lead-copy {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--text-body);
+      max-width: 88ch;
+    }
+
+    .body-copy {
+      font-size: 10.2px;
+      line-height: 1.5;
+      color: var(--text-body);
+    }
+
+    .small-copy {
+      font-size: 9.2px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    /* Glass Cards & Grids */
+    .card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .card-emerald {
+      background: var(--surface-emerald);
+      border: 1px solid var(--accent-emerald-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .card-smoky {
+      background: var(--bg-smoky);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+    }
+
+    .grid-split-left {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .grid-split-right {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    /* Tables */
+    table.totem-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.8px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table.totem-table thead th {
+      text-align: left;
+      padding: 7px 10px;
+      font-size: 8.8px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+      background: rgba(29, 237, 105, 0.08);
+      border-bottom: 1px solid var(--accent-emerald-border);
+    }
+
+    table.totem-table tbody td {
+      padding: 6.2px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      vertical-align: top;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+
+    table.totem-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.totem-table tbody td strong {
+      color: var(--text-white);
+      font-weight: 400;
+    }
+
+    /* Compact Bullet Lists */
+    ul.clean-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      list-style: none;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 13px;
+      font-size: 9.8px;
+      line-height: 1.42;
+      color: var(--text-body);
+    }
+
+    ul.clean-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+    }
+
+    ul.clean-list.amber li::before {
+      background: var(--accent-amber);
+    }
+
+    /* Badges & Tags */
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 500px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 8.5px;
+      color: var(--text-body);
+      white-space: nowrap;
+    }
+
+    .tag-emerald {
+      border-color: var(--accent-emerald-border);
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    /* Screenshot Frame */
+    .shot-frame {
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #050706;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px;
+      background: #0d100e;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .shot-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .shot-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Quote Block */
+    .quote-box {
+      border-left: 2.5px solid var(--accent-emerald);
+      padding: 8px 14px;
+      background: rgba(29, 237, 105, 0.06);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      line-height: 1.3;
+      color: var(--text-white);
+    }
+
+    /* Stat Card */
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1.05;
+      color: var(--text-white);
+      margin: 2px 0 3px;
+    }
+
+    /* Cover Orb Graphic */
+    .cover-stage {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .cover-orb-wrap {
+      position: relative;
+      width: 82mm;
+      height: 82mm;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 1px solid rgba(29, 237, 105, 0.32);
+      background: radial-gradient(circle at 50% 45%, rgba(29, 237, 105, 0.2) 0%, rgba(16, 40, 24, 0.28) 55%, #040705 100%);
+      box-shadow: 0 0 42px rgba(29, 237, 105, 0.2), inset 0 0 40px rgba(29, 237, 105, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9mm 7mm;
+    }
+
+    .cover-orb-ring {
+      position: absolute;
+      inset: 5mm;
+      border-radius: 50%;
+      border: 1px dashed rgba(29, 237, 105, 0.24);
+      pointer-events: none;
+    }
+
+    .cover-orb-logo {
+      width: 31mm;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(29, 237, 105, 0.45));
+      position: relative;
+      z-index: 2;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 0.9fr 0.85fr 1.35fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .code-chip {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.8px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--accent-emerald-bright);
+      display: inline-block;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-emerald-soft);
+      border: 1px solid var(--accent-emerald-border);
+      color: var(--accent-emerald);
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+
+    .step-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .disclaimer-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== PAGE 01 — COVER ==================== -->
+<section class="slide" id="page-01">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Design Engineer Recruitment Assignment</span>
+      </div>
+      <span class="page-counter">01 / 18</span>
+    </header>
+
+    <div class="slide-body" style="justify-content: center;">
+      <div class="cover-stage">
+        <div>
+          <span class="kicker-pill" style="margin-bottom: 12px;">TOTEM INTERACTIVE → TOTEM TECH · MUMBAI, INDIA</span>
+          <h1 class="h1-cover">TOTEM <span class="accent">TECH</span></h1>
+          <p style="font-family: var(--font-display); font-size: 20px; line-height: 1.28; color: #ffffff; margin: 10px 0 12px;">
+            Business Positioning, Experience Strategy &amp; Conversion Architecture
+          </p>
+          <p class="lead-copy" style="max-width: 56ch; margin-bottom: 16px;">
+            An end-to-end brand, UX, and conversion architecture case study explaining the positioning,
+            dual-funnel customer journeys, design system rationale, and technical execution behind the live Totem Tech website concept.
+          </p>
+
+          <div class="meta-grid">
+            <div class="card-smoky" style="padding: 9px 11px;">
+              <div class="kicker" style="margin-bottom: 2px;">PREPARED BY</div>
+              <div style="font-size: 11px; color: #fff;">Aaditya Gunjal</div>
+            </div>
+            <div class="card-smoky" style="padding: 9px 11px;">
+              <div class="kicker" style="margin-bottom: 2px;">ASSIGNMENT</div>
+              <div style="font-size: 11px; color: #fff;">Design Engineer</div>
+            </div>
+            <div class="card-smoky" style="padding: 9px 11px;">
+              <div class="kicker" style="margin-bottom: 2px;">PREPARED FOR</div>
+              <div style="font-size: 11px; color: #fff;">Aakash Puri</div>
+            </div>
+            <div class="card-emerald" style="padding: 9px 11px;">
+              <div class="kicker" style="margin-bottom: 2px;">LIVE PROTOTYPE</div>
+              <div style="font-size: 9.6px; white-space: nowrap;">
+                <a href="https://totem-interactive.vercel.app/" style="color: #35eb77; text-decoration: none;">totem-interactive.vercel.app ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="cover-orb-wrap">
+            <div class="cover-orb-ring"></div>
+            <span class="tag tag-emerald">SERVICES LAB · VELOCITY AI</span>
+            <img
+              class="cover-orb-logo"
+              src="../public/assets/TotemAssets/totem-interactive.image.footerlogo.Woblo.png"
+              alt="Totem Tech Emblem"
+            />
+            <div style="text-align: center; position: relative; z-index: 2;">
+              <div style="font-family: var(--font-display); font-size: 19px; color: #fff;">Totem Tech</div>
+              <div style="font-size: 8.8px; letter-spacing: 0.14em; color: rgba(255,255,255,0.58); text-transform: uppercase;">
+                Product-Minded Software Lab
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>“Ruthless speed to results. Sustained value beyond initial impact.”</span>
+      <span>Live URL: <a href="https://totem-interactive.vercel.app/">https://totem-interactive.vercel.app/</a></span>
+      <div class="progress-track"><div class="progress-fill" style="width: 5.56%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 02 — EXECUTIVE SUMMARY ==================== -->
+<section class="slide" id="page-02">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Executive Summary</span>
+      </div>
+      <span class="page-counter">02 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div>
+        <span class="kicker">ASSIGNMENT OBJECTIVE &amp; STRATEGIC THESIS</span>
+        <h2 class="h2-slide">Translating Two Distinct Business Models Into <span class="accent">One Cohesive Experience</span></h2>
+        <p class="lead-copy">
+          My goal for this assignment was to transform Totem Interactive’s transition into <strong>Totem Tech</strong> from an abstract technical capability list into a clear, revenue-aligned digital flagship. Rather than presenting Totem as another IT outsourcing vendor, I structured the website around the real commercial friction decision-makers pay to eliminate.
+        </p>
+      </div>
+
+      <div class="quote-box">
+        <div class="kicker" style="margin-bottom: 2px;">PROPOSED BRAND POSITIONING</div>
+        <p class="quote-text">“Totem is a product-minded software lab that turns expensive business problems into high-impact digital solutions.”</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="kicker">01 · CORE BUSINESS REALITY</span>
+          <h3 class="h3-card" style="margin-bottom: 6px;">Dual Revenue Engines</h3>
+          <p class="body-copy">
+            Totem operates two fundamentally different models under one roof: bespoke B2B software transformation (<strong>Services</strong>) and an independent AI workflow SaaS product (<strong>Velocity</strong>). Blending both into a single generic CTA would dilute buyer clarity and hurt lead quality.
+          </p>
+        </div>
+
+        <div class="card-emerald">
+          <span class="kicker">02 · SERVICES CONVERSION GOAL</span>
+          <h3 class="h3-card" style="margin-bottom: 6px;">Qualified Discovery Pipeline</h3>
+          <p class="body-copy">
+            Help CEOs, legacy business operators, and startup founders immediately recognize their operational bottlenecks—automation gaps, legacy software drag, or missing product engineering—and self-select directly into a targeted B2B discovery enquiry.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="kicker">03 · VELOCITY CONVERSION GOAL</span>
+          <h3 class="h3-card" style="margin-bottom: 6px;">Independent Product Adoption</h3>
+          <p class="body-copy">
+            Give everyday AI users and enterprise AI leaders a dedicated, friction-free path to grasp Velocity’s value without prompt-engineering jargon—anchored by company-provided adoption metrics—leading cleanly to a product demo or rollout request.
+          </p>
+        </div>
+      </div>
+
+      <div class="disclaimer-bar">
+        <span class="tag tag-emerald">DESIGN ENGINEER APPROACH</span>
+        <span>Every section order, typography weight, interactive chapter, and form pre-selection in the live site exists to move the right buyer toward the right next step with zero wasted cognitive load.</span>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Executive Summary · Totem Tech Design Strategy</span>
+      <span><a href="https://totem-interactive.vercel.app/">https://totem-interactive.vercel.app/</a></span>
+      <div class="progress-track"><div class="progress-fill" style="width: 11.11%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 03 — COMPANY OVERVIEW ==================== -->
+<section class="slide" id="page-03">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Company Overview &amp; Heritage</span>
+      </div>
+      <span class="page-counter">03 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div>
+        <span class="kicker">ORIGIN STORY · ANDHERI WEST, MUMBAI</span>
+        <h2 class="h2-slide">From Global Gaming Products to <span class="accent">Enterprise Software Discipline</span></h2>
+      </div>
+
+      <div class="grid-split-left" style="flex: 1;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+          <div class="card">
+            <span class="kicker">COMPANY IDENTITY</span>
+            <p class="body-copy">
+              Based in Mumbai, Maharashtra, <strong>Totem Interactive</strong> is evolving into <strong>Totem Tech</strong>—a focused, senior software lab partnering directly with founders and business leaders to eliminate operational leaks and ship practical AI and software products.
+            </p>
+          </div>
+
+          <div class="card-emerald">
+            <span class="kicker">THE STRATEGIC DIFFERENTIATOR — WHY GAMING ROOTS MATTER</span>
+            <p class="body-copy" style="margin-bottom: 6px;">
+              Many B2B service shops know how to deliver spec sheets, yet build software employees refuse to use. Totem began by building games and interactive experiences—reaching <strong>nearly 200,000 downloads</strong> alongside <strong>three top global publishers</strong>.
+            </p>
+            <p class="body-copy">
+              That crucible forced obsessive attention to onboarding, latency, feedback loops, and real user retention. As Totem Tech pivoted into business software and SaaS, it retained that <strong>product-first discipline</strong>: building tools teams actually adopt.
+            </p>
+          </div>
+
+          <div class="quote-box" style="padding: 7px 12px;">
+            <div class="kicker" style="margin-bottom: 1px;">OPERATING PHILOSOPHY</div>
+            <p style="font-family: var(--font-display); font-size: 14.5px; color: #fff;">“Ruthless speed to results. Sustained value beyond initial impact.”</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+          <div class="card-smoky" style="padding: 10px 13px;">
+            <span class="kicker" style="margin-bottom: 6px;">STRATEGIC EVOLUTION BRIDGE</span>
+            <svg viewBox="0 0 360 112" style="width: 100%; height: auto; display: block;">
+              <rect x="2" y="14" width="142" height="84" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
+              <text x="16" y="34" fill="#35eb77" font-family="Poppins" font-size="8.5" letter-spacing="1.2">TOTEM INTERACTIVE</text>
+              <text x="16" y="52" fill="#ffffff" font-family="Recoleta" font-size="13.5">Gaming Origins</text>
+              <text x="16" y="69" fill="#d3d3d4" font-family="Poppins" font-size="8.5">~200K downloads</text>
+              <text x="16" y="83" fill="#d3d3d4" font-family="Poppins" font-size="8.5">Top 3 global publishers</text>
+
+              <line x1="148" y1="56" x2="208" y2="56" stroke="#35eb77" stroke-width="1.8" stroke-dasharray="4 3" />
+              <polygon points="208,51 217,56 208,61" fill="#35eb77" />
+              <text x="181" y="45" text-anchor="middle" fill="#35eb77" font-family="Poppins" font-size="7.5" letter-spacing="0.8">USER MINDSET</text>
+
+              <rect x="220" y="14" width="138" height="84" rx="10" fill="rgba(29,237,105,0.1)" stroke="rgba(29,237,105,0.45)" />
+              <text x="234" y="34" fill="#35eb77" font-family="Poppins" font-size="8.5" letter-spacing="1.2">TOTEM TECH</text>
+              <text x="234" y="52" fill="#ffffff" font-family="Recoleta" font-size="13.5">B2B &amp; AI SaaS</text>
+              <text x="234" y="69" fill="#d3d3d4" font-family="Poppins" font-size="8.5">Custom Services Lab</text>
+              <text x="234" y="83" fill="#d3d3d4" font-family="Poppins" font-size="8.5">Velocity AI (~10K users)</text>
+            </svg>
+          </div>
+
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span class="kicker" style="margin: 0;">COMPANY-PROVIDED CREDIBILITY METRICS</span>
+              <span class="tag">Supplied Brief Data</span>
+            </div>
+            <div class="grid-3" style="gap: 8px; margin-bottom: 8px;">
+              <div class="card-smoky" style="padding: 8px 10px;">
+                <div class="stat-num" style="font-size: 20px;">~200K</div>
+                <div style="font-size: 9px; color: #35eb77;">Gaming Downloads</div>
+              </div>
+              <div class="card-smoky" style="padding: 8px 10px;">
+                <div class="stat-num" style="font-size: 20px;">Top 3</div>
+                <div style="font-size: 9px; color: #35eb77;">Global Publishers</div>
+              </div>
+              <div class="card-smoky" style="padding: 8px 10px;">
+                <div class="stat-num" style="font-size: 20px;">~10,000</div>
+                <div style="font-size: 9px; color: #35eb77;">Velocity Users</div>
+              </div>
+            </div>
+            <div class="grid-2" style="gap: 8px;">
+              <div class="card-smoky" style="padding: 8px 10px;">
+                <div class="stat-num" style="font-size: 20px;">32+</div>
+                <div style="font-size: 9px; color: #35eb77;">Companies Using Velocity</div>
+              </div>
+              <div class="card-smoky" style="padding: 8px 10px;">
+                <div class="stat-num" style="font-size: 20px;">1,000s</div>
+                <div style="font-size: 9px; color: #35eb77;">Hours Saved via Velocity</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Company Overview · Metrics above reflect company-supplied figures, not independently audited data.</span>
+      <span>03 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 16.67%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 04 — BUSINESS MODEL ==================== -->
+<section class="slide" id="page-04">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Dual Business Model Architecture</span>
+      </div>
+      <span class="page-counter">04 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div>
+        <span class="kicker">WHY SEPARATION MATTERS COMMERCIALLY</span>
+        <h2 class="h2-slide">Two Distinct Business Models Under <span class="accent">One Brand Umbrella</span></h2>
+        <p class="lead-copy">
+          Totem Tech’s primary UX challenge is structural clarity: Services buyers seek a trusted high-touch engineering partner for bespoke operational problems, whereas Velocity visitors evaluate an immediate AI workflow tool. Separating their value narratives prevents buyer confusion while allowing brand trust to compound across both.
+        </p>
+      </div>
+
+      <table class="totem-table">
+        <thead>
+          <tr>
+            <th style="width: 19%;">Strategic Dimension</th>
+            <th style="width: 40.5%;">Segment 01 — Custom Software Services</th>
+            <th style="width: 40.5%;">Segment 02 — Velocity (SaaS Product)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Core Offering</strong></td>
+            <td>Bespoke business automation, legacy digitization, high-converting websites, custom applications, and startup product partnerships.</td>
+            <td>Standalone AI productivity software enabling stronger AI results without prompt-engineering friction or platform switching.</td>
+          </tr>
+          <tr>
+            <td><strong>Primary Audience</strong></td>
+            <td>CEOs, business owners, legacy enterprise operators, and startup founders needing technical execution.</td>
+            <td>Individual professionals, everyday operators, and enterprise AI teams seeking practical daily AI adoption.</td>
+          </tr>
+          <tr>
+            <td><strong>Core Problem Solved</strong></td>
+            <td>Expensive manual leaks, aging infrastructure, disconnected workflows, weak buyer credibility, and stalled product roadmaps.</td>
+            <td>Low AI adoption, wasted time writing prompts, tab/platform switching friction, and inconsistent employee AI outputs.</td>
+          </tr>
+          <tr>
+            <td><strong>Buying Motion &amp; Trust Trigger</strong></td>
+            <td>Consultative B2B evaluation: visitors need proof of problem comprehension, principal access, and disciplined execution craft.</td>
+            <td>Product-led evaluation: visitors need instant clarity on workflow friction removed and tangible adoption traction (~10K users, 32+ companies).</td>
+          </tr>
+          <tr>
+            <td><strong>Primary Conversion</strong></td>
+            <td>Book a discovery conversation or submit a problem brief (<code class="code-chip">01 · Custom Services</code> enquiry route).</td>
+            <td>Explore the Velocity offering and initiate a product demo, team rollout, or access request (<code class="code-chip">02 · Velocity SaaS</code> route).</td>
+          </tr>
+          <tr>
+            <td><strong>Business Outcome</strong></td>
+            <td>High-intent qualified B2B enquiries leading to scoped commercial software and transformation engagements.</td>
+            <td>Self-serve or team product exploration converting into active users, team rollouts, and recurring SaaS adoption.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="card-smoky" style="padding: 9px 12px;">
+          <span class="kicker" style="margin-bottom: 2px;">UNIFYING THREAD</span>
+          <p class="body-copy">Both segments draw credibility from the same Mumbai software lab heritage (~200K gaming downloads, top 3 global publisher standards) and senior product ethos.</p>
+        </div>
+        <div class="card-emerald" style="padding: 9px 12px;">
+          <span class="kicker" style="margin-bottom: 2px;">SITE ARCHITECTURE RESPONSE</span>
+          <p class="body-copy">The live site links shared credibility upfront, then branches visitors cleanly across dual hero CTAs, dedicated showcase chapters, and a mode-switching contact hub.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Business Model Comparison · Services vs. Velocity SaaS</span>
+      <span>04 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 22.22%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 05 — SERVICES STRATEGY ==================== -->
+<section class="slide" id="page-05">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Segment 01 · Services Strategy</span>
+      </div>
+      <span class="page-counter">05 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div>
+        <span class="kicker">OUTCOME-LED B2B FRAMING (PROBLEM → SOLUTION → BUSINESS VALUE)</span>
+        <h2 class="h2-slide">Reframing Capabilities Around <span class="accent">Expensive Business Bottlenecks</span></h2>
+        <p class="lead-copy">
+          Instead of presenting a generic technical services catalog (frameworks, stacks, or hourly developer rates), I framed each of Totem’s five core service areas from the buyer’s executive perspective—diagnosing cost leaks first and connecting directly to operational ROI.
+        </p>
+      </div>
+
+      <table class="totem-table">
+        <thead>
+          <tr>
+            <th style="width: 19%;">Service Offering</th>
+            <th style="width: 27%;">Customer Business Problem</th>
+            <th style="width: 27%;">Totem Solution Approach</th>
+            <th style="width: 27%;">Expected Business Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>01 · Business Automation</strong></td>
+            <td>Teams lose hours daily to repetitive manual tasks, copy-paste workflows, and disconnected internal tools.</td>
+            <td>Map operational bottlenecks and engineer reliable custom workflow automation tailored around actual operations.</td>
+            <td>Eliminates manual error, accelerates turnaround speed, and reduces overhead without adding headcount.</td>
+          </tr>
+          <tr>
+            <td><strong>02 · Legacy Digitization</strong></td>
+            <td>Established businesses run on aging software, spreadsheets, outdated websites, and fragmented processes.</td>
+            <td>Pragmatically modernize existing operations, internal tools, and digital infrastructure without disrupting operations.</td>
+            <td>Smooth transition into reliable modern workflows, faster internal execution, and stronger resilience.</td>
+          </tr>
+          <tr>
+            <td><strong>03 · High-Converting Websites</strong></td>
+            <td>Dated company websites fail to establish executive credibility, explain value, or turn visitors into pipeline.</td>
+            <td>Design and ship authoritative digital experiences anchored by sharp positioning and intentional conversion paths.</td>
+            <td>Builds immediate buyer confidence, communicates differentiation, and improves qualified lead capture.</td>
+          </tr>
+          <tr>
+            <td><strong>04 · Custom Software &amp; Apps</strong></td>
+            <td>Off-the-shelf SaaS forces growing businesses into awkward workarounds that do not match real business logic.</td>
+            <td>Develop bespoke web and operational applications designed cleanly around specific team workflows.</td>
+            <td>Delivers scalable, purpose-fit software that grows cleanly with the company instead of fighting team habits.</td>
+          </tr>
+          <tr>
+            <td><strong>05 · Product Partnerships</strong></td>
+            <td>Startup founders and business leaders lack dependable technical leadership to turn a concept into a live build.</td>
+            <td>Embed as product-minded engineering partners taking ownership from scoping through production launch.</td>
+            <td>Compresses concept-to-market timelines with senior product judgment forged across consumer releases.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card-emerald" style="padding: 9px 13px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+        <div>
+          <span class="kicker" style="margin-bottom: 1px;">UX CONVERSION DESIGN PATTERN</span>
+          <p class="body-copy">Each service topic maps directly to a pre-selected pill in <code class="code-chip">#contact</code> via <code class="code-chip">navigateToFunnel({ track: 'services', topic })</code>—eliminating blank-form friction.</p>
+        </div>
+        <span class="tag tag-emerald">5 Pre-Qualified Topics</span>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Services Strategy · Problem-First Commercial Framing</span>
+      <span>05 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 27.78%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 06 — VELOCITY PRODUCT STRATEGY ==================== -->
+<section class="slide" id="page-06">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Segment 02 · Velocity SaaS Strategy</span>
+      </div>
+      <span class="page-counter">06 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div>
+        <span class="kicker">STANDALONE SAAS PRODUCT STRATEGY</span>
+        <h2 class="h2-slide">Positioning <span class="accent">Velocity</span> Around Frictionless Everyday AI Adoption</h2>
+      </div>
+
+      <div class="grid-split-right" style="flex: 1;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+          <div class="card-emerald">
+            <span class="kicker">VALUE PROPOSITION</span>
+            <p style="font-family: var(--font-display); font-size: 16px; color: #fff; line-height: 1.3; margin-bottom: 5px;">
+              Get stronger results from AI without switching platforms or learning prompt engineering.
+            </p>
+            <p class="body-copy">
+              Rather than overpromising unconfirmed technical specs or pricing, messaging stays disciplined around the universal workplace barrier Velocity removes: prompt friction.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="kicker">PROBLEMS ADDRESSED</span>
+            <ul class="clean-list">
+              <li>Staff struggle to prompt AI effectively in daily tasks.</li>
+              <li>Learning prompt engineering creates steep adoption friction.</li>
+              <li>Constant platform/tab switching interrupts core workflow focus.</li>
+              <li>Teams lose productivity due to inconsistent AI output quality.</li>
+            </ul>
+          </div>
+
+          <div class="card-smoky" style="padding: 9px 12px;">
+            <span class="kicker" style="margin-bottom: 5px;">COMPANY-PROVIDED TRACTION (STATED FIGURES)</span>
+            <div class="grid-3" style="gap: 7px;">
+              <div>
+                <div class="stat-num" style="font-size: 18px; color: #35eb77;">~10,000</div>
+                <div class="small-copy">Active users</div>
+              </div>
+              <div>
+                <div class="stat-num" style="font-size: 18px; color: #35eb77;">32+</div>
+                <div class="small-copy">Companies using Velocity</div>
+              </div>
+              <div>
+                <div class="stat-num" style="font-size: 18px; color: #35eb77;">1,000s</div>
+                <div class="small-copy">Hours saved by users</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+          <div class="shot-frame" style="flex: 1;">
+            <div class="shot-chrome">
+              <div class="shot-dots"><span></span><span></span><span></span></div>
+              <span>LIVE IMPLEMENTATION · CHAPTER 04 VELOCITY AI SAAS</span>
+              <span>totem-interactive.vercel.app</span>
+            </div>
+            <img src="./assets/showcase-velocity.png" alt="Live Velocity AI Chapter on Totem Tech Website" style="max-height: 83mm; object-position: top center;" />
+          </div>
+
+          <div class="card" style="padding: 8px 12px;">
+            <span class="kicker" style="margin-bottom: 2px;">WHY AN INLINE CONTRAST TOGGLE ("WITHOUT VELOCITY" VS. "WITH VELOCITY")</span>
+            <p class="body-copy">
+              Allowing visitors to switch directly between the broken status quo and Velocity’s benefit inside Chapter 04 turns passive reading into active self-diagnosis before clicking <strong>Request Velocity Demo</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Velocity Product Strategy · Traction figures reflect company-provided statements; no unconfirmed features or pricing added.</span>
+      <span>06 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 33.33%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 07 — IDEAL CUSTOMER PROFILES ==================== -->
+<section class="slide" id="page-07">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Ideal Customer Profiles (ICPs)</span>
+      </div>
+      <span class="page-counter">07 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;">
+        <div>
+          <span class="kicker">PROPOSED AUDIENCE SEGMENTATION</span>
+          <h2 class="h2-slide">Four Primary Decision-Makers Mapped to <span class="accent">Explicit Conversion Paths</span></h2>
+        </div>
+        <span class="kicker-pill pill-amber">Proposed Strategic Interpretation · Pending Company Prioritization</span>
+      </div>
+
+      <div class="grid-4" style="flex: 1;">
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="kicker">ICP 01 · SERVICES</span>
+            <h3 class="h3-card" style="margin-bottom: 8px;">CEOs &amp; Business Owners</h3>
+            <p class="small-copy" style="color: #fff; margin-bottom: 3px;">Primary Challenge</p>
+            <p class="body-copy" style="margin-bottom: 7px;">Expensive manual work, disconnected tools, weak digital presence, and operational drag limiting scale.</p>
+            <p class="small-copy" style="color: #fff; margin-bottom: 3px;">Core Requirement</p>
+            <p class="body-copy" style="margin-bottom: 7px;">Measurable efficiency, reliable custom systems, and authoritative online presence.</p>
+            <p class="small-copy" style="color: #35eb77; margin-bottom: 3px;">Totem Solution</p>
+            <p class="body-copy">Automation, bespoke apps, digitization &amp; conversion websites.</p>
+          </div>
+          <div style="padding-top: 8px; border-top: 1px solid var(--border-subtle); margin-top: 8px;">
+            <span class="tag tag-emerald">Goal: Book Discovery Call</span>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="kicker">ICP 02 · SERVICES</span>
+            <h3 class="h3-card" style="margin-bottom: 8px;">Legacy Businesses</h3>
+            <p class="small-copy" style="color: #fff; margin-bottom: 3px;">Primary Challenge</p>
+            <p class="body-copy" style="margin-bottom: 7px;">Outdated systems, dated websites, manual spreadsheets, and high perceived risk in modernizing tech.</p>
+            <p class="small-copy" style="color: #fff; margin-bottom: 3px;">Core Requirement</p>
+            <p class="body-copy" style="margin-bottom: 7px;">A pragmatic partner who respects existing business continuity while upgrading infrastructure.</p>
+            <p class="small-copy" style="color: #35eb77; margin-bottom: 3px;">Totem Solution</p>
+            <p class="body-copy">Legacy digitization, workflow automation &amp; site overhaul.</p>
+          </div>
+          <div style="padding-top: 8px; border-top: 1px solid var(--border-subtle); margin-top: 8px;">
+            <span class="tag tag-emerald">Goal: Discuss Modernization</span>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="kicker">ICP 03 · SERVICES</span>
+            <h3 class="h3-card" style="margin-bottom: 8px;">Startup Founders</h3>
+            <p class="small-copy" style="color: #fff; margin-bottom: 3px;">Primary Challenge</p>
+            <p class="body-copy" style="margin-bottom: 7px;">Constrained engineering bandwidth, urgency to ship a credible MVP, and technical execution complexity.</p>
+            <p class="small-copy" style="color: #fff; margin-bottom: 3px;">Core Requirement</p>
+            <p class="body-copy" style="margin-bottom: 7px;">Fast, product-minded technical ownership from concept validation to live launch.</p>
+            <p class="small-copy" style="color: #35eb77; margin-bottom: 3px;">Totem Solution</p>
+            <p class="body-copy">End-to-end product partnerships &amp; custom app engineering.</p>
+          </div>
+          <div style="padding-top: 8px; border-top: 1px solid var(--border-subtle); margin-top: 8px;">
+            <span class="tag tag-emerald">Goal: Scope Product Build</span>
+          </div>
+        </div>
+
+        <div class="card-emerald" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="kicker">ICP 04 · VELOCITY SAAS</span>
+            <h3 class="h3-card" style="margin-bottom: 8px;">Enterprise AI Teams</h3>
+            <p class="small-copy" style="color: #fff; margin-bottom: 3px;">Primary Challenge</p>
+            <p class="body-copy" style="margin-bottom: 7px;">Low everyday employee AI adoption caused by prompt complexity and fragmented platform switching.</p>
+            <p class="small-copy" style="color: #fff; margin-bottom: 3px;">Core Requirement</p>
+            <p class="body-copy" style="margin-bottom: 7px;">Make AI practical, repeatable, and easy to adopt across non-technical teams.</p>
+            <p class="small-copy" style="color: #35eb77; margin-bottom: 3px;">Totem Solution</p>
+            <p class="body-copy">Velocity AI productivity layer integrated cleanly into flow.</p>
+          </div>
+          <div style="padding-top: 8px; border-top: 1px solid var(--accent-emerald-border); margin-top: 8px;">
+            <span class="tag tag-emerald">Goal: Explore / Request Demo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer-bar">
+        <span class="tag">INTERPRETATION NOTE</span>
+        <span>These four buyer segments represent my proposed strategic interpretation derived from Totem’s service mix and Velocity product focus; exact revenue weighting remains open for company validation (Page 17).</span>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Ideal Customer Profiles · Implemented interactively inside the live Who We Help tab</span>
+      <span>07 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 38.89%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 08 — BRAND POSITIONING ==================== -->
+<section class="slide" id="page-08">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Brand Positioning &amp; Messaging Architecture</span>
+      </div>
+      <span class="page-counter">08 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div>
+        <span class="kicker">WHY PRODUCT-MINDED SOFTWARE LAB BEATS IT AGENCY</span>
+        <h2 class="h2-slide">Leading With <span class="accent">Expensive Business Problems</span> Instead of Code Deliverables</h2>
+      </div>
+
+      <div class="grid-split-left" style="flex: 1;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 9px;">
+          <div class="card-emerald">
+            <span class="kicker">HERO MESSAGING SYSTEM (LIVE DEPLOYMENT)</span>
+            <p style="font-family: var(--font-display); font-size: 23px; line-height: 1.15; color: #fff; margin: 4px 0 6px;">
+              We solve expensive <span class="accent">business problems.</span>
+            </p>
+            <p class="small-copy" style="margin-bottom: 6px;">
+              Rotating Typewriter Variants: <code class="code-chip">business problems.</code> · <code class="code-chip">manual leaks.</code> · <code class="code-chip">legacy friction.</code>
+            </p>
+            <p class="body-copy">
+              <strong>Supporting Statement:</strong> “Custom automation, digitization, and AI products built for measurable ROI.”
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="kicker">WHY NOT A CONVENTIONAL AGENCY FRAME?</span>
+            <table class="totem-table" style="margin-top: 4px;">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Generic IT Agency</th>
+                  <th>Totem Tech Positioning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Lead Hook</strong></td>
+                  <td>“We build React, Node &amp; Mobile apps”</td>
+                  <td>“We solve expensive business problems”</td>
+                </tr>
+                <tr>
+                  <td><strong>Engagement</strong></td>
+                  <td>Account managers &amp; ticket handoffs</td>
+                  <td>Direct principal access with decision-makers</td>
+                </tr>
+                <tr>
+                  <td><strong>Success Metric</strong></td>
+                  <td>Hours billed &amp; sprint velocity</td>
+                  <td>Operational ROI &amp; sustained long-term value</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 9px;">
+          <div class="card" style="flex: 1;">
+            <span class="kicker">SEVEN PILLARS COMMUNICATED BY THIS POSITIONING</span>
+            <div style="display: grid; gap: 6px; margin-top: 6px;">
+              <div class="step-row"><span class="step-badge">1</span><p class="body-copy"><strong>Problem-first clarity:</strong> Anchors value on cost elimination, not commoditized software labor.</p></div>
+              <div class="step-row"><span class="step-badge">2</span><p class="body-copy"><strong>Product discipline:</strong> Gaming heritage proves real-world user adoption intuition.</p></div>
+              <div class="step-row"><span class="step-badge">3</span><p class="body-copy"><strong>Technical execution:</strong> Ships production-grade custom apps, automation, and AI products.</p></div>
+              <div class="step-row"><span class="step-badge">4</span><p class="body-copy"><strong>Business-first scoping:</strong> Diagnoses workflow leaks before writing production code.</p></div>
+              <div class="step-row"><span class="step-badge">5</span><p class="body-copy"><strong>Direct principal collaboration:</strong> Senior builders speak directly with founders and CEOs.</p></div>
+              <div class="step-row"><span class="step-badge">6</span><p class="body-copy"><strong>Measurable ROI:</strong> Connects custom builds and Velocity clearly to time and cost savings.</p></div>
+              <div class="step-row"><span class="step-badge">7</span><p class="body-copy"><strong>Sustained outcomes:</strong> Systems engineered to compound operational efficiency post-launch.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Brand Positioning · Built around Totem Tech’s four operating pillars in TestimonialSection (#philosophy)</span>
+      <span>08 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 44.44%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 09 — WEBSITE STRATEGY & IA ==================== -->
+<section class="slide" id="page-09">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Website Information Architecture</span>
+      </div>
+      <span class="page-counter">09 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 7px;">
+      <div>
+        <span class="kicker">DEPLOYED CONTENT HIERARCHY &amp; DUAL-FUNNEL ROUTING</span>
+        <h2 class="h2-slide">Architectural Flow From <span class="accent">First Impression to Qualified Track</span></h2>
+        <p class="lead-copy" style="font-size: 10.6px; line-height: 1.45;">
+          I structured <code class="code-chip">app/page.tsx</code> as a focused narrative sequence rather than fragmented sub-pages. High-intent executives scan linearly from problem framing into interactive proof, then self-route seamlessly via <code class="code-chip">funnel-bus.ts</code> into either the Services or Velocity intake state.
+        </p>
+      </div>
+
+      <div class="card-smoky" style="padding: 9px 12px;">
+        <div class="kicker" style="margin-bottom: 4px;">LIVE WEBSITE PAGE ARCHITECTURE MAP (APP/PAGE.TSX)</div>
+        <svg viewBox="0 0 980 202" style="width: 100%; max-height: 50mm; height: auto; display: block;">
+          <!-- Row 1: Main Vertical Spine -->
+          <g font-family="Poppins">
+            <rect x="6" y="10" width="114" height="58" rx="9" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
+            <text x="16" y="28" fill="#35eb77" font-size="8.5" letter-spacing="1">01 · CHROME</text>
+            <text x="16" y="44" fill="#fff" font-size="11" font-family="Recoleta">Video Preloader</text>
+            <text x="16" y="58" fill="#d3d3d4" font-size="8">+ Morphing Nav</text>
+
+            <path d="M122 39 L140 39" stroke="#35eb77" stroke-width="1.5" />
+            <polygon points="139,35 146,39 139,43" fill="#35eb77" />
+
+            <rect x="148" y="10" width="136" height="58" rx="9" fill="rgba(29,237,105,0.1)" stroke="rgba(29,237,105,0.4)" />
+            <text x="158" y="28" fill="#35eb77" font-size="8.5" letter-spacing="1">02 · ABOVE FOLD</text>
+            <text x="158" y="44" fill="#fff" font-size="11" font-family="Recoleta">Hero + Dual CTA</text>
+            <text x="158" y="58" fill="#d3d3d4" font-size="8">&amp; 3-Metric Proof Strip</text>
+
+            <path d="M286 39 L304 39" stroke="#35eb77" stroke-width="1.5" />
+            <polygon points="303,35 310,39 303,43" fill="#35eb77" />
+
+            <rect x="312" y="10" width="166" height="58" rx="9" fill="rgba(29,237,105,0.1)" stroke="rgba(29,237,105,0.4)" />
+            <text x="322" y="28" fill="#35eb77" font-size="8.5" letter-spacing="1">03 · PINNED STAGE (#service)</text>
+            <text x="322" y="44" fill="#fff" font-size="11" font-family="Recoleta">5-Chapter Showcase</text>
+            <text x="322" y="58" fill="#d3d3d4" font-size="8">Services, Velocity &amp; Heritage</text>
+
+            <path d="M480 39 L498 39" stroke="#35eb77" stroke-width="1.5" />
+            <polygon points="497,35 504,39 497,43" fill="#35eb77" />
+
+            <rect x="506" y="10" width="150" height="58" rx="9" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
+            <text x="516" y="28" fill="#35eb77" font-size="8.5" letter-spacing="1">04 · PROOF HUB (#about)</text>
+            <text x="516" y="44" fill="#fff" font-size="11" font-family="Recoleta">3-Tab Validator</text>
+            <text x="516" y="58" fill="#d3d3d4" font-size="8">Story, ICPs, Track Record</text>
+
+            <path d="M658 39 L676 39" stroke="#35eb77" stroke-width="1.5" />
+            <polygon points="675,35 682,39 675,43" fill="#35eb77" />
+
+            <rect x="684" y="10" width="136" height="58" rx="9" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
+            <text x="694" y="28" fill="#35eb77" font-size="8.5" letter-spacing="1">05 · CONVICTION</text>
+            <text x="694" y="44" fill="#fff" font-size="11" font-family="Recoleta">CTA &amp; Ethos Bento</text>
+            <text x="694" y="58" fill="#d3d3d4" font-size="8">Anti-Agency Philosophy</text>
+
+            <path d="M822 39 L840 39" stroke="#35eb77" stroke-width="1.5" />
+            <polygon points="839,35 846,39 839,43" fill="#35eb77" />
+
+            <rect x="848" y="10" width="126" height="58" rx="9" fill="rgba(29,237,105,0.16)" stroke="#35eb77" />
+            <text x="858" y="28" fill="#35eb77" font-size="8.5" letter-spacing="1">06 · CONVERSION</text>
+            <text x="858" y="44" fill="#fff" font-size="11" font-family="Recoleta">Dual Contact Hub</text>
+            <text x="858" y="58" fill="#d3d3d4" font-size="8">+ Studio Map &amp; Footer</text>
+
+            <!-- Routing Bus Layer -->
+            <rect x="148" y="96" width="826" height="94" rx="10" fill="rgba(255,255,255,0.02)" stroke="rgba(29,237,105,0.28)" stroke-dasharray="4 3" />
+            <text x="166" y="117" fill="#35eb77" font-size="9" letter-spacing="1.4">CROSS-SECTION ROUTING BUS (lib/funnel-bus.ts) — ZERO FULL-PAGE CLIENT WRAPPER NEEDED</text>
+
+            <rect x="166" y="129" width="236" height="47" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" />
+            <text x="178" y="148" fill="#fff" font-size="9.5">Hero CTA / Ch 01–03 / ICP 1–3</text>
+            <text x="178" y="164" fill="#35eb77" font-size="8.5">→ navigateToFunnel({ track: 'services', topic })</text>
+
+            <rect x="424" y="129" width="248" height="47" rx="7" fill="rgba(29,237,105,0.09)" stroke="rgba(29,237,105,0.35)" />
+            <text x="436" y="148" fill="#fff" font-size="9.5">Hero Velocity CTA / Nav Velocity</text>
+            <text x="436" y="164" fill="#35eb77" font-size="8.5">→ navigateToShowcaseChapter('velocity') (Ch 04)</text>
+
+            <rect x="694" y="129" width="262" height="47" rx="7" fill="rgba(29,237,105,0.14)" stroke="#35eb77" />
+            <text x="706" y="148" fill="#fff" font-size="9.5">Ch 04 Demo CTA / ICP 4 AI Teams</text>
+            <text x="706" y="164" fill="#35eb77" font-size="8.5">→ navigateToFunnel({ track: 'velocity', topic })</text>
+
+            <line x1="216" y1="68" x2="216" y2="96" stroke="rgba(29,237,105,0.5)" stroke-width="1.2" />
+            <line x1="395" y1="68" x2="395" y2="96" stroke="rgba(29,237,105,0.5)" stroke-width="1.2" />
+            <line x1="581" y1="68" x2="581" y2="96" stroke="rgba(29,237,105,0.5)" stroke-width="1.2" />
+            <line x1="911" y1="68" x2="911" y2="96" stroke="#35eb77" stroke-width="1.5" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="grid-3" style="gap: 10px;">
+        <div class="card" style="padding: 9px 12px;">
+          <span class="kicker" style="margin-bottom: 3px;">WHY SCROLL-PINNED STORYTELLING</span>
+          <p class="body-copy" style="font-size: 9.6px; line-height: 1.42;">Chapter pinning on desktop (<code class="code-chip">&gt;= 992px</code>) lets visitors step sequentially through all 3 Services pillars, Velocity SaaS, and Gaming Heritage inside one viewport.</p>
+        </div>
+        <div class="card" style="padding: 9px 12px;">
+          <span class="kicker" style="margin-bottom: 3px;">WHY TABBED PROOF OVER LONG STACKS</span>
+          <p class="body-copy" style="font-size: 9.6px; line-height: 1.42;">Consolidating Company Story, Who We Help (ICPs), and Track Record under <code class="code-chip">#about</code> lets buyers inspect relevant proof without inflating scroll depth.</p>
+        </div>
+        <div class="card" style="padding: 9px 12px;">
+          <span class="kicker" style="margin-bottom: 3px;">WHY SINGLE HUB DUAL-SWITCHER</span>
+          <p class="body-copy" style="font-size: 9.6px; line-height: 1.42;">Instead of separate pages stranding visitors mid-evaluation, <code class="code-chip">ContactForm</code> adapts topic chips, copy, and states to whichever funnel triggered the scroll.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Website Strategy &amp; IA · Verified against live component composition in app/page.tsx</span>
+      <span>09 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 10 — SECTION-BY-SECTION RATIONALE ==================== -->
+<section class="slide" id="page-10">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Website Content &amp; Section Rationale</span>
+      </div>
+      <span class="page-counter">10 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 8px;">
+      <div>
+        <span class="kicker">EVERY SECTION'S BUSINESS PURPOSE IN THE LIVE IMPLEMENTATION</span>
+        <h2 class="h2-slide">Section-by-Section <span class="accent">Intent, Audience &amp; Action Matrix</span></h2>
+      </div>
+
+      <table class="totem-table" style="font-size: 9px;">
+        <thead>
+          <tr>
+            <th style="width: 19%;">Area &amp; Site Location</th>
+            <th style="width: 24%;">Intended Audience</th>
+            <th style="width: 29%;">Visitor Question Answered</th>
+            <th style="width: 28%;">Placement Rationale &amp; Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Navigation &amp; Book Discovery</strong><br /><span class="small-copy">Fixed Header Shell</span></td>
+            <td>All scanning buyers &amp; returning visitors</td>
+            <td>“Can I jump directly to Services, Velocity, ICP fit, or Contact?”</td>
+            <td>Sticky morphing bar preserves global jump links + high-intent <em>Book Discovery</em> button from any scroll depth.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Hero &amp; Credibility Strip</strong><br /><span class="small-copy">#home Above the Fold</span></td>
+            <td>All first-time visitors (CEOs, Founders, AI Leads)</td>
+            <td>“What does Totem do, do I belong here, and is this credible?”</td>
+            <td>Immediate problem-led headline, dual branch buttons (Services vs. Velocity), and 3 company proof points (~200K, Top 3, ~10K).</td>
+          </tr>
+          <tr>
+            <td><strong>3. Solutions Showcase (Ch 01–03)</strong><br /><span class="small-copy">#service Pinned Chapters</span></td>
+            <td>CEOs, Legacy Operators, Founders</td>
+            <td>“Which specific expensive bottleneck can Totem eliminate for us?”</td>
+            <td>Positioned right below Hero to turn broad positioning into concrete Services pillars with direct topic CTAs.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Velocity Chapter (Ch 04)</strong><br /><span class="small-copy">#velocity Showcase Target</span></td>
+            <td>Enterprise AI Leads &amp; daily AI users</td>
+            <td>“Why Velocity instead of standard chat prompts, and who uses it?”</td>
+            <td>Dedicated SaaS chapter with inline <em>Without vs. With Velocity</em> toggle &amp; stated traction leading to demo request.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Heritage &amp; Company Story</strong><br /><span class="small-copy">Ch 05 + #about Tab 1 (Globe)</span></td>
+            <td>Skeptical B2B buyers assessing product DNA</td>
+            <td>“Why does this team understand real software usability and delivery?”</td>
+            <td>Follows solution pitch with the ~200K gaming downloads → enterprise software origin story and Mumbai→Global 3D Globe.</td>
+          </tr>
+          <tr>
+            <td><strong>6. Who We Help &amp; Track Record</strong><br /><span class="small-copy">#about Tabs 2 &amp; 3</span></td>
+            <td>Buyers seeking peer validation &amp; proof</td>
+            <td>“Do you work with companies like mine, and what numbers back it?”</td>
+            <td>Interactive 4-ICP self-identification selector + 5 symmetric milestone cards reinforcing competence before pricing/booking hesitation.</td>
+          </tr>
+          <tr>
+            <td><strong>7. Conversion CTA &amp; Operating Ethos</strong><br /><span class="small-copy">CTASection + #philosophy</span></td>
+            <td>Warm prospects nearing decision</td>
+            <td>“What is it actually like working with Totem vs. an agency?”</td>
+            <td><em>Ready To Fix Leaks Or Scale AI?</em> bridges directly into Totem’s motto and 4 direct-execution pillars to neutralize agency fear.</td>
+          </tr>
+          <tr>
+            <td><strong>8. Dual-Track Contact &amp; Footer</strong><br /><span class="small-copy">#contact + Studio Footer</span></td>
+            <td>Ready-to-convert Services &amp; Velocity buyers</td>
+            <td>“How do I reach the right team quickly and confirm studio legitimacy?”</td>
+            <td>Pre-filled topic chips switch cleanly between Services &amp; Velocity alongside verified Andheri West map, emails, and clean footer anchors.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Section Rationale · Covers all 13 functional areas from Preloader/Header to Dual Contact &amp; Footer</span>
+      <span>10 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 55.56%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 11 — DESIGN DECISIONS ==================== -->
+<section class="slide" id="page-11">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Design Decision Rationale &amp; Live System</span>
+      </div>
+      <span class="page-counter">11 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 9px;">
+      <div>
+        <span class="kicker">ACTUAL DESIGN TOKENS &amp; IMPLEMENTATION RATIONALE</span>
+        <h2 class="h2-slide">Visual Language Designed for <span class="accent">Clarity, Precision &amp; Authority</span></h2>
+      </div>
+
+      <div class="grid-3" style="gap: 10px;">
+        <div class="shot-frame">
+          <div class="shot-chrome"><span>01 · HERO &amp; GLOWING ORB</span><span>Recol. 64px / Poppins 300</span></div>
+          <img src="./assets/hero.png" alt="Live Hero Section" style="height: 44mm; object-position: top center;" />
+        </div>
+        <div class="shot-frame">
+          <div class="shot-chrome"><span>02 · STORY + 3D WEBGL GLOBE</span><span>Floating Glass Header</span></div>
+          <img src="./assets/about-story.png" alt="Live About Story Section" style="height: 44mm; object-position: 50% 72%;" />
+        </div>
+        <div class="shot-frame">
+          <div class="shot-chrome"><span>03 · OPERATING ETHOS BENTO</span><span>2x2 Bento + Motto</span></div>
+          <img src="./assets/philosophy.png" alt="Live Philosophy Section" style="height: 44mm; object-position: 50% 35%;" />
+        </div>
+      </div>
+
+      <div class="grid-4" style="flex: 1;">
+        <div class="card">
+          <span class="kicker">COLOUR SYSTEM</span>
+          <div style="display: flex; gap: 6px; margin: 4px 0 6px;">
+            <span style="width: 18px; height: 18px; border-radius: 5px; background: #000; border: 1px solid #444;"></span>
+            <span style="width: 18px; height: 18px; border-radius: 5px; background: #0f0f0f; border: 1px solid #444;"></span>
+            <span style="width: 18px; height: 18px; border-radius: 5px; background: #35eb77;"></span>
+            <span style="width: 18px; height: 18px; border-radius: 5px; background: #d3d3d4;"></span>
+          </div>
+          <p class="body-copy">Pure Obsidian (<code class="code-chip">#000000</code>) and Smoky Black (<code class="code-chip">#0f0f0f</code>) surfaces match Totem’s product heritage while making Totem Emerald (<code class="code-chip">hsl(142,82%,56%)</code>) unmistakably identify interactive paths and active states.</p>
+        </div>
+
+        <div class="card">
+          <span class="kicker">TYPOGRAPHY HIERARCHY</span>
+          <p style="font-family: var(--font-display); font-size: 16px; color: #fff; margin: 2px 0 4px;">Recoleta + Poppins</p>
+          <p class="body-copy">Pairing editorial serif <strong>Recoleta (400)</strong> headlines with lightweight <strong>Poppins (300/400/500)</strong> + subpixel smoothing balances senior executive authority with clean UI scannability across long specifications.</p>
+        </div>
+
+        <div class="card">
+          <span class="kicker">IMAGERY &amp; MOTION INTENT</span>
+          <p class="body-copy">Dark-lit workspace scenes from <code class="code-chip">TotemAssets</code>, topographic contours, the glowing Hero orb, and the Three.js dot globe express product-lab craftsmanship—all paired with explicit <code class="code-chip">prefers-reduced-motion</code> fallbacks.</p>
+        </div>
+
+        <div class="card">
+          <span class="kicker">LAYOUT &amp; RESPONSIVE INTENT</span>
+          <p class="body-copy">Pinned desktop chapters (&gt;=992px) collapse cleanly into structured mobile cards below 992px; sticky navbar morphs via 60px/20px scroll hysteresis alongside a full-document reading progress hairline.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer-bar">
+        <span class="tag">EVIDENCE SCOPE</span>
+        <span>Rationale above reflects intentional design decisions present in the deployed CSS and components; visual choices are framed as design intent rather than claimed conversion uplifts.</span>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Design Decisions · Actual live tokens inspected via styles/legacy.css &amp; computed telemetry</span>
+      <span>11 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 61.11%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 12 — SERVICES CUSTOMER JOURNEY ==================== -->
+<section class="slide" id="page-12">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Customer Journey A · Custom Services</span>
+      </div>
+      <span class="page-counter">12 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div>
+        <span class="kicker">HIGH-CONSIDERATION B2B BUYING JOURNEY (7 STAGES)</span>
+        <h2 class="h2-slide">From Unfocused Friction to a <span class="accent">Qualified Discovery Call</span></h2>
+      </div>
+
+      <!-- 7-Stage SVG Journey Map -->
+      <div class="card-smoky" style="padding: 10px 12px;">
+        <svg viewBox="0 0 980 120" style="width: 100%; height: auto; display: block;">
+          <g font-family="Poppins">
+            <rect x="4" y="12" width="124" height="94" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
+            <text x="14" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 01</text>
+            <text x="14" y="47" fill="#fff" font-size="11" font-family="Recoleta">Discovery</text>
+            <text x="14" y="65" fill="#d3d3d4" font-size="8.2">Arrives via Google,</text>
+            <text x="14" y="77" fill="#d3d3d4" font-size="8.2">LinkedIn, referral,</text>
+            <text x="14" y="89" fill="#d3d3d4" font-size="8.2">or direct studio link.</text>
+
+            <path d="M130 58 L143 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="145" y="12" width="124" height="94" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
+            <text x="155" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 02</text>
+            <text x="155" y="47" fill="#fff" font-size="11" font-family="Recoleta">Understanding</text>
+            <text x="155" y="65" fill="#d3d3d4" font-size="8.2">Grasps problem-first</text>
+            <text x="155" y="77" fill="#d3d3d4" font-size="8.2">Hero thesis &amp; Lab</text>
+            <text x="155" y="89" fill="#d3d3d4" font-size="8.2">vs. agency stance.</text>
+
+            <path d="M271 58 L284 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="286" y="12" width="126" height="94" rx="8" fill="rgba(29,237,105,0.08)" stroke="rgba(29,237,105,0.34)" />
+            <text x="296" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 03</text>
+            <text x="296" y="47" fill="#fff" font-size="11" font-family="Recoleta">Problem Match</text>
+            <text x="296" y="65" fill="#d3d3d4" font-size="8.2">Identifies manual</text>
+            <text x="296" y="77" fill="#d3d3d4" font-size="8.2">leaks or legacy drag</text>
+            <text x="296" y="89" fill="#d3d3d4" font-size="8.2">in Hero/ICP copy.</text>
+
+            <path d="M414 58 L427 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="429" y="12" width="126" height="94" rx="8" fill="rgba(29,237,105,0.08)" stroke="rgba(29,237,105,0.34)" />
+            <text x="439" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 04</text>
+            <text x="439" y="47" fill="#fff" font-size="11" font-family="Recoleta">Solution Explore</text>
+            <text x="439" y="65" fill="#d3d3d4" font-size="8.2">Scrolls Ch 01–03</text>
+            <text x="439" y="77" fill="#d3d3d4" font-size="8.2">(Automation, Web,</text>
+            <text x="439" y="89" fill="#d3d3d4" font-size="8.2">Digitization &amp; Apps).</text>
+
+            <path d="M557 58 L570 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="572" y="12" width="126" height="94" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
+            <text x="582" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 05</text>
+            <text x="582" y="47" fill="#fff" font-size="11" font-family="Recoleta">Trust Building</text>
+            <text x="582" y="65" fill="#d3d3d4" font-size="8.2">Evaluates ~200K</text>
+            <text x="582" y="77" fill="#d3d3d4" font-size="8.2">gaming roots, ICPs,</text>
+            <text x="582" y="89" fill="#d3d3d4" font-size="8.2">&amp; Ethos bento.</text>
+
+            <path d="M700 58 L713 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="715" y="12" width="126" height="94" rx="8" fill="rgba(29,237,105,0.15)" stroke="#35eb77" />
+            <text x="725" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 06</text>
+            <text x="725" y="47" fill="#fff" font-size="11" font-family="Recoleta">Conversion</text>
+            <text x="725" y="65" fill="#d3d3d4" font-size="8.2">Submits Services brief</text>
+            <text x="725" y="77" fill="#d3d3d4" font-size="8.2">with pre-selected</text>
+            <text x="725" y="89" fill="#d3d3d4" font-size="8.2">bottleneck topic chip.</text>
+
+            <path d="M843 58 L856 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="858" y="12" width="118" height="94" rx="8" fill="rgba(255,255,255,0.03)" stroke="#35eb77" />
+            <text x="868" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 07</text>
+            <text x="868" y="47" fill="#fff" font-size="11" font-family="Recoleta">Qualification</text>
+            <text x="868" y="65" fill="#d3d3d4" font-size="8.2">Leadership team</text>
+            <text x="868" y="77" fill="#d3d3d4" font-size="8.2">assesses ROI scope</text>
+            <text x="868" y="89" fill="#d3d3d4" font-size="8.2">for engagement fit.</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="grid-split-right" style="flex: 1;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+          <div class="card">
+            <span class="kicker">WHY EACH STAGE REMOVES BUYER FRICTION</span>
+            <ul class="clean-list">
+              <li><strong>Understanding before Capabilities:</strong> Leads with costly leaks so CEOs instantly stay engaged instead of bouncing off developer buzzwords.</li>
+              <li><strong>Guided Problem Self-Selection:</strong> Pinned Showcase chapters and the interactive ICP panel allow buyers to match their exact situation before reaching the form.</li>
+              <li><strong>Trust Before Enquiry:</strong> Pairing consumer product discipline with transparent Andheri West studio identity lowers perceived vendor risk prior to sharing sensitive project context.</li>
+              <li><strong>Contextual Handoff:</strong> Topic chips pre-populate the problem statement frame, lifting inquiry clarity at Stage 7 qualification.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap: 10px;">
+          <div class="shot-frame">
+            <div class="shot-chrome"><span>STAGE 04 · PINNED SOLUTIONS</span><span>Ch 01 / 05</span></div>
+            <img src="./assets/showcase-services.png" alt="Pinned Business Automation Chapter" style="height: 56mm; object-position: center;" />
+          </div>
+          <div class="shot-frame">
+            <div class="shot-chrome"><span>STAGE 03 / 05 · ICP INSPECTOR</span><span>Who We Help</span></div>
+            <img src="./assets/about-icps.png" alt="Interactive ICP Selector Tab" style="height: 56mm; object-position: top center;" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Services Customer Journey · Consultative B2B Path leading to 01 · Custom Services track</span>
+      <span>12 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 66.67%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 13 — VELOCITY CUSTOMER JOURNEY ==================== -->
+<section class="slide" id="page-13">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Customer Journey B · Velocity SaaS</span>
+      </div>
+      <span class="page-counter">13 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div>
+        <span class="kicker">PRODUCT-LED SAAS EVALUATION JOURNEY (6 STAGES — INDEPENDENT FROM SERVICES)</span>
+        <h2 class="h2-slide">Zero-Detour Path for <span class="accent">Individuals &amp; Enterprise AI Teams</span></h2>
+      </div>
+
+      <!-- 6-Stage SVG Journey Map -->
+      <div class="card-smoky" style="padding: 10px 12px;">
+        <svg viewBox="0 0 980 120" style="width: 100%; height: auto; display: block;">
+          <g font-family="Poppins">
+            <rect x="6" y="12" width="144" height="94" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
+            <text x="18" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 01</text>
+            <text x="18" y="47" fill="#fff" font-size="11" font-family="Recoleta">Discovery</text>
+            <text x="18" y="65" fill="#d3d3d4" font-size="8.5">Arrives via search, AI</text>
+            <text x="18" y="78" fill="#d3d3d4" font-size="8.5">productivity chatter,</text>
+            <text x="18" y="91" fill="#d3d3d4" font-size="8.5">or direct Velocity referral.</text>
+
+            <path d="M153 58 L168 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="170" y="12" width="144" height="94" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
+            <text x="182" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 02</text>
+            <text x="182" y="47" fill="#fff" font-size="11" font-family="Recoleta">Product Awareness</text>
+            <text x="182" y="65" fill="#d3d3d4" font-size="8.5">Clicks Hero Explore</text>
+            <text x="182" y="78" fill="#d3d3d4" font-size="8.5">Velocity AI or top nav</text>
+            <text x="182" y="91" fill="#d3d3d4" font-size="8.5">directly to Ch 04.</text>
+
+            <path d="M317 58 L332 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="334" y="12" width="148" height="94" rx="8" fill="rgba(29,237,105,0.08)" stroke="rgba(29,237,105,0.34)" />
+            <text x="346" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 03</text>
+            <text x="346" y="47" fill="#fff" font-size="11" font-family="Recoleta">Problem Recognition</text>
+            <text x="346" y="65" fill="#d3d3d4" font-size="8.5">Sees “Without Velocity”:</text>
+            <text x="346" y="78" fill="#d3d3d4" font-size="8.5">prompt guesswork &amp;</text>
+            <text x="346" y="91" fill="#d3d3d4" font-size="8.5">constant tab switching.</text>
+
+            <path d="M485 58 L500 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="502" y="12" width="148" height="94" rx="8" fill="rgba(29,237,105,0.08)" stroke="rgba(29,237,105,0.34)" />
+            <text x="514" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 04</text>
+            <text x="514" y="47" fill="#fff" font-size="11" font-family="Recoleta">Value Clarity</text>
+            <text x="514" y="65" fill="#d3d3d4" font-size="8.5">Toggles “With Velocity”:</text>
+            <text x="514" y="78" fill="#d3d3d4" font-size="8.5">better outputs without</text>
+            <text x="514" y="91" fill="#d3d3d4" font-size="8.5">prompt engineering.</text>
+
+            <path d="M653 58 L668 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="670" y="12" width="146" height="94" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" />
+            <text x="682" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 05</text>
+            <text x="682" y="47" fill="#fff" font-size="11" font-family="Recoleta">Adoption Trust</text>
+            <text x="682" y="65" fill="#d3d3d4" font-size="8.5">Sees stated traction:</text>
+            <text x="682" y="78" fill="#d3d3d4" font-size="8.5">~10K users, 32+ firms,</text>
+            <text x="682" y="91" fill="#d3d3d4" font-size="8.5">1,000s hours saved.</text>
+
+            <path d="M819 58 L834 58" stroke="#35eb77" stroke-width="1.5" />
+
+            <rect x="836" y="12" width="138" height="94" rx="8" fill="rgba(29,237,105,0.16)" stroke="#35eb77" />
+            <text x="848" y="30" fill="#35eb77" font-size="8.5" letter-spacing="1">STAGE 06</text>
+            <text x="848" y="47" fill="#fff" font-size="11" font-family="Recoleta">Product Action</text>
+            <text x="848" y="65" fill="#d3d3d4" font-size="8.5">Triggers Request Demo</text>
+            <text x="848" y="78" fill="#d3d3d4" font-size="8.5">→ switches Contact Hub</text>
+            <text x="848" y="91" fill="#d3d3d4" font-size="8.5">to 02 · Velocity (SaaS).</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="grid-split-left" style="flex: 1;">
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="kicker">WHY VELOCITY MUST NOT INHERIT SERVICES FRICTION</span>
+            <p class="body-copy" style="margin-bottom: 8px;">
+              An AI tool evaluator wants instant proof of workflow leverage—they do not want to read three consulting chapters on legacy digitization or software outsourcing first.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Express Jump Mechanics:</strong> Both Hero (<code class="code-chip">Explore Velocity AI</code>) and Top Navbar (<code class="code-chip">Velocity</code>) use <code class="code-chip">navigateToShowcaseChapter('velocity')</code> to bypass Services chapters straight to Chapter 04.</li>
+              <li><strong>Dedicated Contact Mode:</strong> Clicking <code class="code-chip">Request Velocity Demo</code> or <code class="code-chip">Explore Velocity</code> switches intake tabs cleanly to <code class="code-chip">02 · Velocity (SaaS)</code> with topics <em>Team Rollout</em>, <em>Enterprise Demo</em>, and <em>Product Access</em>.</li>
+              <li><strong>Scalable Future Swap:</strong> Once public self-serve signup URLs are confirmed with Totem, this SaaS CTA can route straight to Velocity’s live onboarding endpoint without restructuring the page.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="shot-frame">
+          <div class="shot-chrome"><span>STAGE 06 · VELOCITY TRACK SWITCHED</span><span>02 · Velocity (SaaS) Tab Active</span></div>
+          <img src="./assets/contact-velocity.png" alt="Live Velocity Contact Route Active" style="height: 58mm; object-position: top center;" />
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Velocity Customer Journey · Independent SaaS evaluation path cleanly decoupled from consulting discovery</span>
+      <span>13 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 72.22%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 14 — CONVERSION FUNNELS ==================== -->
+<section class="slide" id="page-14">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Dual Conversion Funnels &amp; Comparison</span>
+      </div>
+      <span class="page-counter">14 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 8px;">
+      <div>
+        <span class="kicker">SIDE-BY-SIDE VISUAL FUNNEL ARCHITECTURE</span>
+        <h2 class="h2-slide">Funnel A <span class="accent">(Services)</span> vs. Funnel B <span class="accent">(Velocity SaaS)</span></h2>
+      </div>
+
+      <div class="grid-2" style="gap: 12px;">
+        <!-- Funnel A SVG -->
+        <div class="card-smoky" style="padding: 9px 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+            <span class="kicker" style="margin: 0; color: #fff;">FUNNEL A — CUSTOM SERVICES (B2B)</span>
+            <span class="tag">9-Stage Consultative Funnel</span>
+          </div>
+          <svg viewBox="0 0 460 156" style="width: 100%; height: auto; display: block;">
+            <g font-family="Poppins">
+              <!-- Top row 1-3 -->
+              <rect x="6" y="6" width="136" height="36" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.22)" />
+              <text x="15" y="21" fill="#fff" font-size="9">1. Traffic Sources</text>
+              <text x="15" y="34" fill="#d3d3d4" font-size="7.5">Attract business leaders</text>
+              <path d="M144 24 L158 24" stroke="#fff" stroke-width="1.2" />
+              <rect x="160" y="6" width="136" height="36" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.22)" />
+              <text x="169" y="21" fill="#fff" font-size="9">2. Homepage Entry</text>
+              <text x="169" y="34" fill="#d3d3d4" font-size="7.5">Establish core relevance</text>
+              <path d="M298 24 L312 24" stroke="#fff" stroke-width="1.2" />
+              <rect x="314" y="6" width="140" height="36" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.22)" />
+              <text x="323" y="21" fill="#fff" font-size="9">3. Positioning</text>
+              <text x="323" y="34" fill="#d3d3d4" font-size="7.5">Show lab ROI framing</text>
+
+              <!-- Connector down right -->
+              <path d="M384 44 L384 56" stroke="#fff" stroke-width="1.2" />
+
+              <!-- Middle row 6-4 (right to left flow) -->
+              <rect x="314" y="58" width="140" height="36" rx="6" fill="rgba(29,237,105,0.08)" stroke="rgba(29,237,105,0.35)" />
+              <text x="323" y="73" fill="#fff" font-size="9">4. Problem Match</text>
+              <text x="323" y="86" fill="#d3d3d4" font-size="7.5">Name leaks &amp; legacy drag</text>
+              <path d="M312 76 L298 76" stroke="#35eb77" stroke-width="1.2" />
+              <rect x="160" y="58" width="136" height="36" rx="6" fill="rgba(29,237,105,0.08)" stroke="rgba(29,237,105,0.35)" />
+              <text x="169" y="73" fill="#fff" font-size="9">5. Service Explore</text>
+              <text x="169" y="86" fill="#d3d3d4" font-size="7.5">Match bespoke solutions</text>
+              <path d="M158 76 L144 76" stroke="#35eb77" stroke-width="1.2" />
+              <rect x="6" y="58" width="136" height="36" rx="6" fill="rgba(29,237,105,0.08)" stroke="rgba(29,237,105,0.35)" />
+              <text x="15" y="73" fill="#fff" font-size="9">6. Credibility Trust</text>
+              <text x="15" y="86" fill="#d3d3d4" font-size="7.5">Gaming roots &amp; ethos</text>
+
+              <!-- Connector down left -->
+              <path d="M74 96 L74 108" stroke="#35eb77" stroke-width="1.2" />
+
+              <!-- Bottom row 7-9 -->
+              <rect x="6" y="110" width="136" height="38" rx="6" fill="rgba(29,237,105,0.14)" stroke="#35eb77" />
+              <text x="15" y="125" fill="#fff" font-size="9">7. Discovery CTA</text>
+              <text x="15" y="138" fill="#d3d3d4" font-size="7.5">Clear next action click</text>
+              <path d="M144 129 L158 129" stroke="#35eb77" stroke-width="1.4" />
+              <rect x="160" y="110" width="136" height="38" rx="6" fill="rgba(29,237,105,0.14)" stroke="#35eb77" />
+              <text x="169" y="125" fill="#fff" font-size="9">8. Business Enquiry</text>
+              <text x="169" y="138" fill="#d3d3d4" font-size="7.5">Topic-routed form submit</text>
+              <path d="M298 129 L312 129" stroke="#35eb77" stroke-width="1.4" />
+              <rect x="314" y="110" width="140" height="38" rx="6" fill="#35eb77" />
+              <text x="323" y="125" fill="#040705" font-size="9" font-weight="600">9. Qualified Lead</text>
+              <text x="323" y="138" fill="#040705" font-size="7.5">Scoped B2B call</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Funnel B SVG -->
+        <div class="card-emerald" style="padding: 9px 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+            <span class="kicker" style="margin: 0;">FUNNEL B — VELOCITY AI (SAAS)</span>
+            <span class="tag tag-emerald">8-Stage Product Funnel</span>
+          </div>
+          <svg viewBox="0 0 460 156" style="width: 100%; height: auto; display: block;">
+            <g font-family="Poppins">
+              <!-- Top row 1-3 -->
+              <rect x="6" y="6" width="136" height="36" rx="6" fill="rgba(0,0,0,0.45)" stroke="rgba(29,237,105,0.35)" />
+              <text x="15" y="21" fill="#35eb77" font-size="9">1. Traffic Sources</text>
+              <text x="15" y="34" fill="#d3d3d4" font-size="7.5">Reach AI operators &amp; teams</text>
+              <path d="M144 24 L158 24" stroke="#35eb77" stroke-width="1.2" />
+              <rect x="160" y="6" width="136" height="36" rx="6" fill="rgba(0,0,0,0.45)" stroke="rgba(29,237,105,0.35)" />
+              <text x="169" y="21" fill="#35eb77" font-size="9">2. Velocity Entry</text>
+              <text x="169" y="34" fill="#d3d3d4" font-size="7.5">Direct Ch 04 SaaS landing</text>
+              <path d="M298 24 L312 24" stroke="#35eb77" stroke-width="1.2" />
+              <rect x="314" y="6" width="140" height="36" rx="6" fill="rgba(0,0,0,0.45)" stroke="rgba(29,237,105,0.35)" />
+              <text x="323" y="21" fill="#35eb77" font-size="9">3. Problem Aware</text>
+              <text x="323" y="34" fill="#d3d3d4" font-size="7.5">Prompt friction spotlight</text>
+
+              <path d="M384 44 L384 56" stroke="#35eb77" stroke-width="1.2" />
+
+              <!-- Middle row 6-4 (right to left) -->
+              <rect x="314" y="58" width="140" height="36" rx="6" fill="rgba(29,237,105,0.1)" stroke="#35eb77" />
+              <text x="323" y="73" fill="#fff" font-size="9">4. Product Value</text>
+              <text x="323" y="86" fill="#d3d3d4" font-size="7.5">Better AI, zero prompt stress</text>
+              <path d="M312 76 L298 76" stroke="#35eb77" stroke-width="1.2" />
+              <rect x="160" y="58" width="136" height="36" rx="6" fill="rgba(29,237,105,0.1)" stroke="#35eb77" />
+              <text x="169" y="73" fill="#fff" font-size="9">5. Proof &amp; Toggle</text>
+              <text x="169" y="86" fill="#d3d3d4" font-size="7.5">~10K users, 32+ firms</text>
+              <path d="M158 76 L144 76" stroke="#35eb77" stroke-width="1.2" />
+              <rect x="6" y="58" width="136" height="36" rx="6" fill="rgba(29,237,105,0.1)" stroke="#35eb77" />
+              <text x="15" y="73" fill="#fff" font-size="9">6. Product CTA</text>
+              <text x="15" y="86" fill="#d3d3d4" font-size="7.5">Request Velocity Demo</text>
+
+              <path d="M74 96 L74 108" stroke="#35eb77" stroke-width="1.2" />
+
+              <!-- Bottom row 7-8 -->
+              <rect x="6" y="110" width="212" height="38" rx="6" fill="rgba(29,237,105,0.2)" stroke="#35eb77" />
+              <text x="18" y="125" fill="#fff" font-size="9.5">7. Signup / Demo Request</text>
+              <text x="18" y="138" fill="#d3d3d4" font-size="7.5">Team rollout or product access form track</text>
+              <path d="M220 129 L240 129" stroke="#35eb77" stroke-width="1.5" />
+              <rect x="242" y="110" width="212" height="38" rx="6" fill="#35eb77" />
+              <text x="254" y="125" fill="#040705" font-size="9.5" font-weight="600">8. Product Adoption</text>
+              <text x="254" y="138" fill="#040705" font-size="7.5">Active daily usage &amp; org rollout</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <table class="totem-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Comparison Dimension</th>
+            <th style="width: 38%;">Funnel A — Custom Software Services</th>
+            <th style="width: 38%;">Funnel B — Velocity (SaaS)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Primary Audience</strong></td>
+            <td>Business owners, CEOs, legacy operators, and startup founders</td>
+            <td>Individual AI users and enterprise AI teams</td>
+          </tr>
+          <tr>
+            <td><strong>Core Problem Addressed</strong></td>
+            <td>Business inefficiencies, manual leaks, and digital transformation</td>
+            <td>AI productivity gaps, prompt guesswork, and low team adoption</td>
+          </tr>
+          <tr>
+            <td><strong>Offering Type</strong></td>
+            <td>High-touch bespoke software and engineering partnerships</td>
+            <td>Self-contained SaaS productivity product</td>
+          </tr>
+          <tr>
+            <td><strong>Conversion Action</strong></td>
+            <td>Discovery call booking or scoped project enquiry</td>
+            <td>Product signup, rollout access, or live demo request</td>
+          </tr>
+          <tr>
+            <td><strong>Success Measurement</strong></td>
+            <td>Qualified business leads and scoped pipeline opportunities</td>
+            <td>Trial/demo signups and sustained team product adoption</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Conversion Funnels · Visually distinct pathways supporting different buying speeds and revenue mechanics</span>
+      <span>14 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 77.78%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 15 — ANALYTICS & MEASUREMENT ==================== -->
+<section class="slide" id="page-15">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Proposed Measurement Framework</span>
+      </div>
+      <span class="page-counter">15 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 7px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;">
+        <div>
+          <span class="kicker">PROPOSED MEASUREMENT FRAMEWORK · NO FABRICATED BENCHMARKS</span>
+          <h2 class="h2-slide" style="font-size: 24px;">Evaluating Business Outcomes: <span class="accent">Proposed Measurement Framework</span></h2>
+        </div>
+        <span class="kicker-pill pill-amber">Proposed Instrumentation Roadmap</span>
+      </div>
+
+      <div class="grid-2" style="gap: 11px;">
+        <div class="card" style="padding: 9px 12px;">
+          <span class="kicker" style="margin-bottom: 3px;">PROPOSED SERVICES FUNNEL EVENTS</span>
+          <table class="totem-table" style="font-size: 9.2px;">
+            <thead>
+              <tr>
+                <th style="padding: 5px 8px;">Event Identifier</th>
+                <th style="padding: 5px 8px;">Business Signal Captured</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 4.5px 8px;"><code class="code-chip">hero_cta_clicked</code></td>
+                <td style="padding: 4.5px 8px;">Immediate relevance of above-the-fold problem thesis.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4.5px 8px;"><code class="code-chip">service_viewed</code></td>
+                <td style="padding: 4.5px 8px;">Which Services pillar draws deepest executive exploration.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4.5px 8px;"><code class="code-chip">contact_form_started</code></td>
+                <td style="padding: 4.5px 8px;">Intent transition from browsing into active problem framing.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4.5px 8px;"><code class="code-chip">contact_form_submitted</code></td>
+                <td style="padding: 4.5px 8px;">Completed Services project brief by topic category.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4.5px 8px;"><code class="code-chip">discovery_call_clicked</code></td>
+                <td style="padding: 4.5px 8px;">Direct header/CTA intent to schedule discovery call.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-emerald" style="padding: 9px 12px;">
+          <span class="kicker" style="margin-bottom: 3px;">PROPOSED VELOCITY FUNNEL EVENTS</span>
+          <table class="totem-table" style="font-size: 9.2px;">
+            <thead>
+              <tr>
+                <th style="padding: 5px 8px;">Event Identifier</th>
+                <th style="padding: 5px 8px;">Business Signal Captured</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 4.5px 8px;"><code class="code-chip">velocity_section_viewed</code></td>
+                <td style="padding: 4.5px 8px;">Share of visitors reaching Chapter 04 SaaS narrative.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4.5px 8px;"><code class="code-chip">velocity_cta_clicked</code></td>
+                <td style="padding: 4.5px 8px;">Intent generated by Hero, Navbar, or Showcase AI triggers.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4.5px 8px;"><code class="code-chip">velocity_demo_requested</code></td>
+                <td style="padding: 4.5px 8px;">Completed team/enterprise evaluation request submissions.</td>
+              </tr>
+              <tr>
+                <td style="padding: 4.5px 8px;"><code class="code-chip">velocity_signup_clicked</code></td>
+                <td style="padding: 4.5px 8px;">Future self-serve product onboarding click-through rate.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-smoky" style="padding: 8px 11px;">
+        <span class="kicker" style="margin-bottom: 5px;">PROPOSED 8-STAGE EVALUATION CADENCE</span>
+        <div class="grid-4" style="gap: 7px;">
+          <div class="card" style="padding: 6px 9px;"><strong style="color:#fff;">1. Traffic Quality</strong><div class="small-copy">Buyer fit by referrer &amp; landing intent</div></div>
+          <div class="card" style="padding: 6px 9px;"><strong style="color:#fff;">2. Engagement</strong><div class="small-copy">Scroll depth &amp; reading progress</div></div>
+          <div class="card" style="padding: 6px 9px;"><strong style="color:#fff;">3. Service Discovery</strong><div class="small-copy">Ch 01–04 exploration &amp; ICP tabs</div></div>
+          <div class="card" style="padding: 6px 9px;"><strong style="color:#fff;">4. CTA Interaction</strong><div class="small-copy">Track split: Services vs. Velocity</div></div>
+          <div class="card" style="padding: 6px 9px;"><strong style="color:#fff;">5. Form Initiation</strong><div class="small-copy">First topic selection &amp; field focus</div></div>
+          <div class="card" style="padding: 6px 9px;"><strong style="color:#fff;">6. Form Completion</strong><div class="small-copy">Submission drop-off diagnostics</div></div>
+          <div class="card" style="padding: 6px 9px;"><strong style="color:#fff;">7. Qualified Enquiries</strong><div class="small-copy">ICP relevance verified by studio</div></div>
+          <div class="card-emerald" style="padding: 6px 9px;"><strong style="color:#35eb77;">8. Business Opportunity</strong><div class="small-copy">Calls booked &amp; Velocity rollouts</div></div>
+        </div>
+      </div>
+
+      <div class="disclaimer-bar" style="padding: 5px 10px;">
+        <span class="tag tag-emerald">MEASUREMENT INTEGRITY</span>
+        <span>All events and KPIs above represent the Proposed Measurement Framework for future conversion evaluation; no live conversion percentages or revenue results are claimed.</span>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Proposed Measurement Framework · Event taxonomy aligned to dual-funnel decisions</span>
+      <span>15 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 83.33%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 16 — TECHNICAL IMPLEMENTATION ==================== -->
+<section class="slide" id="page-16">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Technical Execution &amp; Codebase Architecture</span>
+      </div>
+      <span class="page-counter">16 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div>
+        <span class="kicker">VERIFIED ENGINEERING IMPLEMENTATION (CODEBASE AUDIT)</span>
+        <h2 class="h2-slide">Production Web Architecture Supporting <span class="accent">Visual Craft &amp; Speed</span></h2>
+      </div>
+
+      <div class="grid-3" style="flex: 1;">
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="kicker">CORE STACK &amp; SERVER-FIRST RSC</span>
+            <ul class="clean-list" style="margin-top: 4px;">
+              <li><strong>Framework:</strong> Next.js <code class="code-chip">16.2.12</code> App Router, React <code class="code-chip">19.3.1</code>, TypeScript <code class="code-chip">6.0.3</code> (<code class="code-chip">strict: true</code>).</li>
+              <li><strong>Server-Shell + Client-Behavior:</strong> Chrome (<code class="code-chip">Header</code>, <code class="code-chip">Preloader</code>, <code class="code-chip">Cursor</code>) &amp; section shells ship static server HTML; client interactivity runs cleanly in thin <code class="code-chip">*Behavior.tsx</code> and leaf modules.</li>
+              <li><strong>Single Content Store:</strong> Structured interfaces in <code class="code-chip">data/constants.tsx</code> power Hero, Showcase, ICPs, Metrics, Philosophy &amp; Contact without database queries.</li>
+              <li><strong>Hosting &amp; Container Ready:</strong> Deployed on Vercel alongside <code class="code-chip">output: 'standalone'</code> Docker support.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="kicker">STYLING, MOTION &amp; 3D GRAPHICS</span>
+            <ul class="clean-list" style="margin-top: 4px;">
+              <li><strong>Hybrid Design System:</strong> Tailwind CSS <code class="code-chip">4.3.5</code> paired with <code class="code-chip">styles/legacy.css</code> tokens, Recoleta WOFF2 display font, and Next-loaded <code class="code-chip">Poppins</code> CSS variable.</li>
+              <li><strong>Motion Architecture:</strong> GSAP <code class="code-chip">3.15.1</code> (<code class="code-chip">ScrollTrigger</code> pinned showcase + counters) synced to Lenis <code class="code-chip">1.3.30</code> RAF scroll.</li>
+              <li><strong>Full-Page Scroll Tracking:</strong> <code class="code-chip">ResizeObserver</code> + coalesced RAF calculates true bottom progress across pinned spacers &amp; dynamic tab heights.</li>
+              <li><strong>3D WebGL Globe:</strong> Three.js <code class="code-chip">0.183.2</code> <code class="code-chip">InstancedMesh</code> sampling <code class="code-chip">world_alpha_mini.jpg</code> with custom GLSL Fresnel shaders.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-emerald" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="kicker">PERFORMANCE, A11Y &amp; SEO</span>
+            <ul class="clean-list" style="margin-top: 4px;">
+              <li><strong>Responsive &amp; Reduced Motion:</strong> Desktop pinning adapts to card stacks below <code class="code-chip">992px</code>; <code class="code-chip">matchMedia</code> &amp; CSS rules guard reduced-motion preferences.</li>
+              <li><strong>Accessibility Details:</strong> Semantic ARIA <code class="code-chip">tablist</code>/<code class="code-chip">tabpanel</code> roles, Esc modal handling, preloader skip action, and <code class="code-chip">suppressHydrationWarning</code> email guard.</li>
+              <li><strong>SEO &amp; AI Discovery:</strong> JSON-LD (<code class="code-chip">Organization</code>, <code class="code-chip">WebSite</code>, <code class="code-chip">SoftwareApplication</code>, <code class="code-chip">Service</code>), dynamic <code class="code-chip">sitemap.ts</code>, <code class="code-chip">robots.ts</code> &amp; <code class="code-chip">/llms.txt</code>.</li>
+              <li><strong>Security &amp; Caching:</strong> HSTS, <code class="code-chip">SAMEORIGIN</code>, <code class="code-chip">nosniff</code>, AVIF/WebP image rules, 1-year immutable asset caching (<code class="code-chip">next.config.mjs</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-smoky" style="padding: 9px 13px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+        <div>
+          <span class="kicker" style="margin-bottom: 1px;">REUSABLE FUNNEL ARCHITECTURE</span>
+          <p class="body-copy"><code class="code-chip">lib/funnel-bus.ts</code> decouples CTAs from layout nesting via typed <code class="code-chip">CustomEvent</code> channels, allowing any future landing page or service module to trigger the contact router cleanly. Optional Web3Forms POST integration runs via <code class="code-chip">NEXT_PUBLIC_WEB3FORMS_KEY</code>.</p>
+        </div>
+        <span class="tag tag-emerald">Zero Type Errors · ESLint Clean</span>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Technical Implementation · Every technology cited verified directly in package.json and app/components source files</span>
+      <span>16 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 88.89%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 17 — ASSUMPTIONS & VALIDATION ==================== -->
+<section class="slide" id="page-17">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Assumptions &amp; Company Validation</span>
+      </div>
+      <span class="page-counter">17 / 18</span>
+    </header>
+
+    <div class="slide-body" style="gap: 10px;">
+      <div>
+        <span class="kicker">EPISTEMIC RIGOR · SEPARATING SUPPLIED FACTS FROM STRATEGY</span>
+        <h2 class="h2-slide">Confirmed Facts, Strategic Hypotheses &amp; <span class="accent">Validation Roadmap</span></h2>
+      </div>
+
+      <div class="grid-3" style="flex: 1;">
+        <div class="card">
+          <span class="kicker">A · INFORMATION SUPPLIED BY TOTEM</span>
+          <h3 class="h4-sub" style="margin-bottom: 7px;">Grounded Company Inputs</h3>
+          <ul class="clean-list">
+            <li>Mumbai identity evolving from <strong>Totem Interactive</strong> to <strong>Totem Tech</strong>.</li>
+            <li>Product heritage in gaming &amp; interactive products (<strong>~200,000 downloads</strong>, <strong>3 global publishers</strong>).</li>
+            <li>Dual offering structure: custom <strong>Services</strong> (5 pillars) and <strong>Velocity</strong> AI SaaS.</li>
+            <li>Velocity positioning: better AI results without platform switching or prompt engineering.</li>
+            <li>Stated traction: <strong>~10,000 users</strong>, <strong>32+ companies</strong>, <strong>thousands of hours saved</strong>.</li>
+            <li>Philosophy: <em>“Ruthless speed to results. Sustained value beyond initial impact.”</em></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="kicker">B · STRATEGIC INTERPRETATION (PROPOSED)</span>
+          <h3 class="h4-sub" style="margin-bottom: 7px;">Design Engineer Hypotheses</h3>
+          <ul class="clean-list amber">
+            <li>Structuring positioning around <em>“software lab solving expensive business problems”</em> vs. agency framing.</li>
+            <li>Grouping buyers into 4 explicit ICP archetypes across Services and Velocity.</li>
+            <li>Sequencing narrative order (Hero → Solutions → Velocity → Heritage → ICPs → Ethos → Dual Contact).</li>
+            <li>Separating Services consultative enquiries from Velocity product demos via <code class="code-chip">funnel-bus.ts</code>.</li>
+            <li>Proposing the 9-event measurement taxonomy for future conversion optimization.</li>
+          </ul>
+        </div>
+
+        <div class="card-emerald">
+          <span class="kicker">C · FUTURE VALIDATION QUESTIONS</span>
+          <h3 class="h4-sub" style="margin-bottom: 7px;">Open Items for Leadership Review</h3>
+          <div style="display: grid; gap: 5px;">
+            <p class="body-copy"><strong>1.</strong> Which ICP is currently the highest business priority?</p>
+            <p class="body-copy"><strong>2.</strong> Which Services offering generates the most valuable opportunities?</p>
+            <p class="body-copy"><strong>3.</strong> Are there approved client case studies that can be published?</p>
+            <p class="body-copy"><strong>4.</strong> Which publishers can be named publicly?</p>
+            <p class="body-copy"><strong>5.</strong> What are Velocity’s confirmed product features?</p>
+            <p class="body-copy"><strong>6.</strong> What is the preferred Velocity signup or demo pathway?</p>
+            <p class="body-copy"><strong>7.</strong> Are there existing brand guidelines?</p>
+            <p class="body-copy"><strong>8.</strong> What are the preferred enquiry and qualification processes?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Assumptions &amp; Validation · Clear boundary between company-supplied context and proposed UX strategy</span>
+      <span>17 / 18</span>
+      <div class="progress-track"><div class="progress-fill" style="width: 94.44%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== PAGE 18 — CONCLUSION ==================== -->
+<section class="slide" id="page-18">
+  <div class="slide-bg-topo"></div>
+  <div class="slide-bg-aura"></div>
+  <div class="slide-inner">
+    <header class="slide-top">
+      <div class="brand-lockup">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Totem Tech Crest" />
+        <span class="brand-wordmark">TOTEM TECH</span>
+        <span class="brand-divider">/</span>
+        <span class="slide-section-label">Conclusion &amp; Synthesis</span>
+      </div>
+      <span class="page-counter">18 / 18</span>
+    </header>
+
+    <div class="slide-body" style="justify-content: space-between; padding-top: 6mm;">
+      <div style="text-align: center; max-width: 78ch; margin: 0 auto;">
+        <span class="kicker-pill" style="margin-bottom: 10px;">CLOSING SYNTHESIS</span>
+        <h2 class="h2-slide" style="font-size: 31px; margin-bottom: 10px;">
+          Connecting <span class="accent">Positioning</span>, Customer Empathy &amp; Execution
+        </h2>
+        <p class="lead-copy" style="margin: 0 auto;">
+          Every decision in this website implementation serves a single commercial goal: eliminating ambiguity around how Totem Tech creates measurable value. By anchoring the brand on expensive business problems, preserving product discipline from gaming origins, separating Services and Velocity conversion pathways, and grounding both inside an uncompromising Next.js visual system, the platform turns executive attention directly into qualified pipeline.
+        </p>
+      </div>
+
+      <div class="grid-3" style="gap: 12px;">
+        <div class="card">
+          <span class="kicker">BUSINESS ALIGNMENT</span>
+          <p class="body-copy">Services enquiries pre-qualify operational pain points; Velocity routes frictionlessly to demo and AI workflow proof.</p>
+        </div>
+        <div class="card">
+          <span class="kicker">EXPERIENCE CONSISTENCY</span>
+          <p class="body-copy">Obsidian surfaces, Totem Emerald cues, Recoleta headlines, and Poppins body craft project quiet engineering confidence.</p>
+        </div>
+        <div class="card">
+          <span class="kicker">ENGINEERED OWNERSHIP</span>
+          <p class="body-copy">Shipped as a fast, accessible Server-First Next.js application ready for immediate analytics instrumentation and team iteration.</p>
+        </div>
+      </div>
+
+      <div class="card-emerald" style="padding: 15px 22px; display: flex; align-items: center; justify-content: space-between; gap: 18px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <img
+            src="../public/assets/TotemAssets/totem-interactive.image.footerlogo.Woblo.png"
+            alt="Totem Tech Emblem"
+            style="width: 36px; height: 42px; object-fit: contain; filter: drop-shadow(0 0 12px rgba(29,237,105,0.45));"
+          />
+          <div>
+            <div class="kicker" style="margin-bottom: 2px;">TOTEM TECH OPERATING MOTTO</div>
+            <p style="font-family: var(--font-display); font-size: 21px; color: #ffffff; line-height: 1.2;">
+              “Ruthless speed to results. Sustained value beyond initial impact.”
+            </p>
+          </div>
+        </div>
+        <div style="text-align: right; flex-shrink: 0;">
+          <div class="small-copy" style="margin-bottom: 3px;">Live Website Concept</div>
+          <a href="https://totem-interactive.vercel.app/" style="font-size: 12px; color: #35eb77; text-decoration: none;">
+            https://totem-interactive.vercel.app/ ↗
+          </a>
+          <div class="small-copy" style="margin-top: 3px;">Prepared by Aaditya Gunjal · Totem Tech Assignment</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-bottom">
+      <span>Totem Tech (Totem Interactive) · Andheri West, Mumbai 400053</span>
+      <span><a href="mailto:info@toteminteractive.in">info@toteminteractive.in</a></span>
+      <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+    </footer>
+  </div>
+</section>
+
+</body>
+</html>
