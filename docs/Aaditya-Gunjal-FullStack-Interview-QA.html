@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaditya Gunjal — Full-Stack &amp; Next.js Interview Prep Cheat Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    @font-face {
+      font-family: 'Recoleta';
+      src: url('../public/assets/font/recoleta/recoleta-regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Recoleta';
+      src: url('../public/assets/font/recoleta/recoleta-medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-black: #050706;
+      --bg-card: #0c0f0d;
+      --bg-pill: rgba(29, 237, 105, 0.11);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-emerald: rgba(29, 237, 105, 0.35);
+      --emerald: #35eb77;
+      --text-white: #ffffff;
+      --text-body: #d9dbdc;
+      --text-muted: rgba(255, 255, 255, 0.56);
+      --font-display: 'Recoleta', Georgia, serif;
+      --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: 210mm 297mm;
+      margin: 0;
+    }
+
+    html,
+    body {
+      background: #050706;
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 9.8px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    @media screen {
+      body {
+        background: #0b0e0c;
+        padding: 20px 0 40px;
+      }
+      .page {
+        margin: 0 auto 20px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    @media print {
+      body {
+        background: #050706;
+        padding: 0;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 4%, rgba(29, 237, 105, 0.08) 0%, transparent 40%),
+        #050706;
+      padding: 10mm 12mm 9mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .page-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 7px;
+      min-height: 0;
+    }
+
+    /* Running Top Bar on pages 2+ */
+    .page-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 3px;
+      font-size: 8.5px;
+      color: var(--text-muted);
+    }
+
+    .page-top-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-white);
+      font-family: var(--font-display);
+      font-size: 11px;
+    }
+
+    .page-top-left img {
+      width: 14px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .page-badge {
+      font-size: 8.5px;
+      padding: 1.5px 8px;
+      border-radius: 500px;
+      border: 1px solid var(--border-emerald);
+      background: var(--bg-pill);
+      color: var(--emerald);
+      letter-spacing: 0.1em;
+    }
+
+    /* Running Footer Bar */
+    .page-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 8.2px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Header Banner (Page 1) */
+    .hero-banner {
+      background: linear-gradient(155deg, rgba(29, 237, 105, 0.14) 0%, #0a0c0b 72%);
+      border: 1px solid var(--border-emerald);
+      border-radius: 11px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 8.2px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 3px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 23px;
+      line-height: 1.12;
+      color: var(--text-white);
+      font-weight: 400;
+      margin-bottom: 3px;
+    }
+
+    .hero-sub {
+      font-size: 9.2px;
+      color: var(--text-body);
+    }
+
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .toc-pill {
+      padding: 2.5px 8px;
+      border-radius: 500px;
+      border: 1px solid var(--border-subtle);
+      background: #0c0f0d;
+      font-size: 8px;
+      color: var(--text-body);
+    }
+
+    .toc-pill span {
+      color: var(--emerald);
+      margin-right: 3px;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0 4px;
+      margin-top: 2px;
+      border-bottom: 1px solid var(--border-emerald);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      color: var(--text-white);
+      font-weight: 400;
+    }
+
+    .section-tag {
+      font-size: 7.8px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      padding: 1.5px 7px;
+      border-radius: 500px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-emerald);
+    }
+
+    /* Question Cards */
+    .qa-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 8.5px 12px;
+    }
+
+    .qa-card.highlight {
+      background: linear-gradient(160deg, rgba(29, 237, 105, 0.085) 0%, #0b0e0c 100%);
+      border-color: var(--border-emerald);
+    }
+
+    .qa-q {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+
+    .q-num {
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #050805;
+      background: var(--emerald);
+      padding: 1px 5.5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .q-text {
+      font-family: var(--font-display);
+      font-size: 12.2px;
+      line-height: 1.24;
+      color: var(--text-white);
+      font-weight: 400;
+    }
+
+    ul.bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2.8px;
+    }
+
+    ul.bullets li {
+      position: relative;
+      padding-left: 11px;
+      font-size: 9.2px;
+      line-height: 1.42;
+      color: var(--text-body);
+    }
+
+    ul.bullets li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      top: -0.5px;
+      color: var(--emerald);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    strong {
+      color: var(--text-white);
+      font-weight: 500;
+    }
+
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.3px;
+      padding: 0.5px 4px;
+      border-radius: 3.5px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #86efac;
+      white-space: nowrap;
+    }
+
+    .say-box {
+      margin-top: 5px;
+      padding: 6px 9px;
+      border-left: 2px solid var(--emerald);
+      background: rgba(29, 237, 105, 0.06);
+      border-radius: 0 6px 6px 0;
+      font-size: 9px;
+      line-height: 1.43;
+      color: #f3f4f6;
+    }
+
+    .say-label {
+      color: var(--emerald);
+      font-size: 7.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1.5px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      align-items: stretch;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.7px;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      text-align: left;
+      padding: 3px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mini-table th {
+      color: var(--emerald);
+      font-weight: 400;
+      font-size: 7.8px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rapid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .rapid-card {
+      background: rgba(29, 237, 105, 0.07);
+      border: 1px solid var(--border-emerald);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .rapid-card .r-label {
+      font-size: 7.8px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 2px;
+    }
+
+    .rapid-card p {
+      font-size: 8.6px;
+      line-height: 1.38;
+      color: #ffffff;
+    }
+
+    .footer-note {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-emerald);
+      background: var(--bg-pill);
+      font-size: 9px;
+      color: var(--text-body);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page">
+  <div class="page-content">
+    <div class="hero-banner">
+      <div>
+        <span class="kicker">FULL-STACK INTERVIEW READY · QUICK REVISION GUIDE</span>
+        <h1 class="hero-title">Full-Stack Engineer <span style="color: var(--emerald);">Q&amp;A Cheat Sheet</span></h1>
+        <p class="hero-sub">
+          <strong>Candidate:</strong> Aaditya Gunjal &nbsp;·&nbsp;
+          <strong>Format:</strong> Short, plain-English bullets &amp; natural spoken lines &nbsp;·&nbsp;
+          <strong>42 Core Questions</strong>
+        </p>
+      </div>
+      <img
+        src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png"
+        alt="Emblem"
+        style="width: 30px; height: 35px; object-fit: contain;"
+      />
+    </div>
+
+    <div class="toc-strip">
+      <span class="toc-pill"><span>01</span> Intro &amp; AI Workflow (Q1–Q4)</span>
+      <span class="toc-pill"><span>02</span> Next.js &amp; Rendering (Q5–Q11)</span>
+      <span class="toc-pill"><span>03</span> JS, TS &amp; React (Q12–Q18)</span>
+      <span class="toc-pill"><span>04</span> Backend &amp; Pooling (Q19–Q24)</span>
+      <span class="toc-pill"><span>05</span> Auth &amp; Security (Q25–Q29)</span>
+      <span class="toc-pill"><span>06</span> DB, Indexing &amp; Redis (Q30–Q34)</span>
+      <span class="toc-pill"><span>07</span> Scaling &amp; DevOps (Q35–Q39)</span>
+      <span class="toc-pill"><span>08</span> Totem Project &amp; Qs (Q40–Q42)</span>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">01 · Self-Introduction, Experience &amp; AI Workflow</h2>
+      <span class="section-tag">First 5 Minutes</span>
+    </div>
+
+    <div class="qa-card highlight">
+      <div class="qa-q">
+        <span class="q-num">Q01</span>
+        <span class="q-text">Tell me about yourself / Self-Introduction (Experience + Full Stack + AI)</span>
+      </div>
+      <ul class="bullets">
+        <li><strong>Structure:</strong> Who you are → Core stack → Recent shipped project → Fast AI workflow + engineering ownership.</li>
+      </ul>
+      <div class="say-box">
+        <span class="say-label">Speak Naturally Like This (~45–60 Seconds)</span>
+        “Hi, I’m Aaditya Gunjal, a Full-Stack Developer focused on building fast, clean web applications using <strong>Next.js, React, TypeScript, Node.js</strong>, and SQL/NoSQL databases. I enjoy working across the full stack—from responsive UI and animations on the frontend to REST APIs, auth, database modeling, and Docker deployments on the backend. Most recently, I redesigned and deployed the Totem Tech site concept using Next.js 16 and strict TypeScript. A big part of how I move quickly is using <strong>AI tools</strong> smartly—they help me clear boilerplate, debug faster, and learn unfamiliar tools in hours, while I personally own system architecture, edge cases, types, and user experience.”
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">
+        <span class="q-num">Q02</span>
+        <span class="q-text">How do you use AI tools for fast development without shipping buggy code?</span>
+      </div>
+      <ul class="bullets">
+        <li><strong>What AI does:</strong> Generates boilerplate, explains error stacks, drafts test/edge cases, and speeds up picking up new libraries.</li>
+        <li><strong>What I own:</strong> Architecture decisions, auth/security checks, TypeScript <code>strict</code> types, and reviewing every line before committing.</li>
+        <li><strong>Key line:</strong> “AI is my speed multiplier, not autopilot—I never ship code I can’t debug or explain.”</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q03</span>
+          <span class="q-text">How do you learn a new tech stack fast?</span>
+        </div>
+        <ul class="bullets">
+          <li>Read official docs quick-start first to get the core mental model.</li>
+          <li>Build one tiny working feature right away instead of tutorial loops.</li>
+          <li>Use AI to ask targeted “why” questions vs tools I already know.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q04</span>
+          <span class="q-text">What do you prioritize when building features?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>User speed:</strong> Fast first load, clean layout, zero broken mobile views.</li>
+          <li><strong>Business clarity:</strong> Simple navigation and clear actions/CTAs.</li>
+          <li><strong>Code safety:</strong> Strict TypeScript and clean Server vs Client split.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">02 · Next.js &amp; Modern Frontend Rendering</h2>
+      <span class="section-tag">Core Frontend</span>
+    </div>
+
+    <div class="qa-card highlight">
+      <div class="qa-q">
+        <span class="q-num">Q05</span>
+        <span class="q-text">What is the difference between SSR and CSR?</span>
+      </div>
+      <ul class="bullets">
+        <li><strong>CSR (Client-Side Rendering):</strong> All JS and UI rendering happen on the <strong>browser side</strong>. Browser gets a blank HTML shell + heavy JS first, then builds the UI—slower initial load and weaker SEO.</li>
+        <li><strong>SSR (Server-Side Rendering):</strong> The <strong>server</strong> renders HTML with data and sends <strong>ready HTML</strong> directly to the browser—faster initial paint and strong SEO.</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q06</span>
+          <span class="q-text">What are SSG and ISR in Next.js?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>SSG:</strong> HTML builds <strong>once at build time</strong> and serves fast from a CDN.</li>
+          <li><strong>ISR:</strong> Static page that <strong>rebuilds in the background</strong> every X seconds without full redeploy.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q07</span>
+          <span class="q-text">Server Components vs Client Components?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Server Components (default):</strong> Run on server, fetch DB safely, ship zero extra JS bundle.</li>
+          <li><strong>Client (<code>'use client'</code>):</strong> Run in browser for clicks, <code>useState</code>, forms, GSAP, Three.js.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="page-foot">
+    <span>Full-Stack Interview Cheat Sheet · Aaditya Gunjal</span>
+    <span>Page 01 / 05</span>
+  </footer>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page">
+  <div class="page-content">
+    <div class="page-top">
+      <span class="page-top-left">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Emblem" />
+        Full-Stack Interview Q&amp;A Cheat Sheet
+      </span>
+      <span class="page-badge">02 / 05</span>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q08</span>
+          <span class="q-text">How does Routing work in Next.js App Router?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>File-based inside <code>app/</code>:</strong> A folder + <code>page.tsx</code> becomes a route (e.g. <code>app/maintenance/page.tsx</code> → <code>/maintenance</code>).</li>
+          <li><strong>Dynamic routes:</strong> Folder like <code>blog/[slug]/page.tsx</code> matches any slug/ID.</li>
+          <li><strong>Layouts:</strong> <code>layout.tsx</code> persists shared Header/Footer across routes; <code>not-found.tsx</code> renders 404.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q09</span>
+          <span class="q-text">What is Middleware in Next.js?</span>
+        </div>
+        <ul class="bullets">
+          <li>Code that runs on the server <strong>before</strong> a request completes.</li>
+          <li><strong>Used for:</strong> Auth checks, login redirects, A/B tests, or rewrites (e.g. <code>proxy.ts</code> sending traffic to <code>/maintenance</code> when enabled).</li>
+          <li>Uses a <code>matcher</code> config so images/static assets aren’t slowed down.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q10</span>
+          <span class="q-text">What is Hydration &amp; Hydration Mismatch?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Hydration:</strong> React attaching JS event listeners onto pre-rendered SSR HTML so buttons work interactively.</li>
+          <li><strong>Mismatch Error:</strong> Server HTML differs from client’s first render (e.g. using <code>Date.now()</code> or <code>window</code> directly in render).</li>
+          <li><strong>Fix:</strong> Move browser-only values inside <code>useEffect</code>.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q11</span>
+          <span class="q-text">How do you optimize Next.js performance?</span>
+        </div>
+        <ul class="bullets">
+          <li>Use <code>&lt;Image /&gt;</code> (auto AVIF/WebP + lazy loading + zero layout shift).</li>
+          <li>Keep pages as Server Components + load fonts cleanly via <code>next/font</code>.</li>
+          <li>Dynamic-import heavy libs (Three.js/charts) + set 1-year cache headers for static files.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">03 · JavaScript, TypeScript &amp; React Core</h2>
+      <span class="section-tag">Language &amp; UI</span>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q12</span>
+          <span class="q-text">How does the JavaScript Event Loop work?</span>
+        </div>
+        <ul class="bullets">
+          <li>JS runs <strong>single-threaded</strong> (one sync task at a time on the Call Stack).</li>
+          <li>Async tasks (<code>fetch</code>, timers) finish in background and enter queues.</li>
+          <li><strong>Priority order:</strong> Sync code → <strong>Microtasks</strong> (<code>Promise.then</code>) → <strong>Macrotasks</strong> (<code>setTimeout</code>).</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q13</span>
+          <span class="q-text">What is a Closure &amp; <code>var</code> vs <code>let</code> vs <code>const</code>?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Closure:</strong> Inner function remembers variables from its outer function even after outer function returns.</li>
+          <li><strong><code>var</code>:</strong> Function-scoped &amp; hoisted (avoid).</li>
+          <li><strong><code>let</code> / <code>const</code>:</strong> Block-scoped (use <code>const</code> by default; <code>let</code> when reassigning).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q14</span>
+          <span class="q-text">Promises vs <code>async/await</code> &amp; <code>Promise.all</code>?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong><code>async/await</code>:</strong> Clean top-to-bottom syntax over Promises + <code>try/catch</code> for errors.</li>
+          <li><strong><code>Promise.all([a, b])</code>:</strong> Runs independent requests <strong>in parallel</strong> instead of waiting sequentially—cuts latency fast.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q15</span>
+          <span class="q-text">What is Virtual DOM &amp; why unique <code>key</code> props?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Virtual DOM:</strong> In-memory JS tree of UI. React diffs old vs new and updates <strong>only changed DOM nodes</strong>.</li>
+          <li><strong><code>key</code> prop:</strong> Lets React track list additions/reorders—avoid array <code>index</code> on dynamic lists.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q16</span>
+          <span class="q-text"><code>useEffect</code> cleanup, <code>useRef</code> &amp; <code>useMemo</code>?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong><code>useEffect</code> return:</strong> Cleans listeners, timers, RAF/GSAP loops on unmount to prevent leaks.</li>
+          <li><strong><code>useRef</code>:</strong> Holds DOM element or value <strong>without causing re-renders</strong>.</li>
+          <li><strong><code>useMemo</code> / <code>useCallback</code>:</strong> Memoizes heavy values or callbacks between renders.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q17</span>
+          <span class="q-text">What is Prop Drilling &amp; how do you avoid it?</span>
+        </div>
+        <ul class="bullets">
+          <li>Passing props down 4–5 wrapper components that don’t even use them.</li>
+          <li><strong>Fix:</strong> React <strong>Context</strong>, lightweight stores (<strong>Zustand</strong>), component composition (<code>children</code>), or custom event buses.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">
+        <span class="q-num">Q18</span>
+        <span class="q-text">Why TypeScript (<code>strict: true</code>) &amp; <code>interface</code> vs <code>type</code>?</span>
+      </div>
+      <ul class="bullets">
+        <li><strong>Why TS:</strong> Catches <code>undefined</code>, wrong props, and API shape bugs at compile time before hitting users.</li>
+        <li><strong><code>interface</code> vs <code>type</code>:</strong> Use <code>interface</code> for object shapes &amp; extending/declaration merging; use <code>type</code> for unions (<code>'services' | 'velocity'</code>). Avoid <code>any</code> (prefer <code>unknown</code>).</li>
+      </ul>
+    </div>
+  </div>
+  <footer class="page-foot">
+    <span>Next.js, JavaScript, TypeScript &amp; React</span>
+    <span>Page 02 / 05</span>
+  </footer>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page">
+  <div class="page-content">
+    <div class="page-top">
+      <span class="page-top-left">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Emblem" />
+        Full-Stack Interview Q&amp;A Cheat Sheet
+      </span>
+      <span class="page-badge">03 / 05</span>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">04 · Backend, APIs, HTTP &amp; Connection Pooling</h2>
+      <span class="section-tag">Backend Core</span>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">
+        <span class="q-num">Q19</span>
+        <span class="q-text">REST API Basics: HTTP Methods &amp; Must-Know Status Codes</span>
+      </div>
+      <div class="two-col" style="margin-top: 2px;">
+        <ul class="bullets">
+          <li><code>GET</code> read · <code>POST</code> create · <code>PUT</code> full replace · <code>PATCH</code> partial update · <code>DELETE</code> remove.</li>
+          <li><strong>Idempotent:</strong> Running <code>GET</code>/<code>PUT</code>/<code>DELETE</code> 5 times leaves same result; retrying <code>POST</code> creates duplicates unless guarded.</li>
+        </ul>
+        <table class="mini-table">
+          <tr><th>Code</th><th>Simple Meaning</th></tr>
+          <tr><td><code>200 / 201</code></td><td>Success / New item created</td></tr>
+          <tr><td><code>400 / 422</code></td><td>Bad request / validation error</td></tr>
+          <tr><td><code>401 / 403</code></td><td>Not logged in (401) / No permission (403)</td></tr>
+          <tr><td style="white-space: nowrap;"><code>404 / 429 / 500</code></td><td>Missing / Rate limited / Server error</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q20</span>
+          <span class="q-text">What is Backend Middleware?</span>
+        </div>
+        <ul class="bullets">
+          <li>Functions running <strong>between</strong> an incoming HTTP request and the route handler.</li>
+          <li>Verifies JWT auth, parses JSON, logs latency, validates inputs, or returns 401/403 early before calling <code>next()</code>.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q21</span>
+          <span class="q-text">What is CORS &amp; how do you fix it?</span>
+        </div>
+        <ul class="bullets">
+          <li>A <strong>browser security policy</strong> blocking JS on one origin from reading responses from another domain/port.</li>
+          <li><strong>Fix:</strong> Backend sets <code>Access-Control-Allow-Origin</code> for trusted frontend domains explicitly.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card highlight">
+      <div class="qa-q">
+        <span class="q-num">Q22</span>
+        <span class="q-text">What is Connection Pooling (HTTP Pooling / Keep-Alive &amp; DB Pooling)?</span>
+      </div>
+      <ul class="bullets">
+        <li><strong>The Problem:</strong> Opening a new TCP/TLS socket or DB connection on every single API request burns ~50–150ms of handshake overhead and overwhelms servers at high traffic.</li>
+        <li><strong>HTTP Pooling (Keep-Alive / Agent Pool):</strong> Reuses a pool of already-open TCP connections for back-to-back API/microservice calls instead of re-handshaking every request.</li>
+        <li><strong>DB Connection Pooling (e.g. PgBouncer / Prisma):</strong> App keeps ~10–20 open DB connections ready in memory—each query borrows one, runs in 2ms, and returns it cleanly.</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q23</span>
+          <span class="q-text">REST vs GraphQL vs WebSockets vs SSE?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>REST:</strong> Simple resource URLs, easy caching—best default.</li>
+          <li><strong>GraphQL:</strong> Client requests exact fields—cuts over-fetching.</li>
+          <li><strong>WebSockets:</strong> Two-way live socket (chat, live collaboration).</li>
+          <li><strong>SSE:</strong> Server → browser live text stream (AI token streaming).</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q24</span>
+          <span class="q-text">What is Rate Limiting &amp; why use it?</span>
+        </div>
+        <ul class="bullets">
+          <li>Caps requests per IP/user per minute (e.g. 60 req/min via Redis counter).</li>
+          <li>Stops brute-force login bots, scraper abuse, and traffic spikes—returns HTTP <code>429 Too Many Requests</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">05 · Authentication, Refresh Tokens &amp; Security</h2>
+      <span class="section-tag">Auth &amp; Safety</span>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q25</span>
+          <span class="q-text">Session Auth vs JWT Auth?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Sessions (Stateful):</strong> Server stores session ID in Redis/DB and sends a cookie. Instant logout/revoke, needs lookup per request.</li>
+          <li><strong>JWT (Stateless):</strong> Signed token stored on client—server checks signature with secret key with zero DB lookup, scales easily.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card highlight">
+        <div class="qa-q">
+          <span class="q-num">Q26</span>
+          <span class="q-text">Access Token vs Refresh Token?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Access Token:</strong> Short-lived (e.g. 15 mins) sent on API calls—limits damage if stolen.</li>
+          <li><strong>Refresh Token:</strong> Long-lived (e.g. 7–30 days) inside an <code>httpOnly</code> cookie + DB allowlist. Used <strong>only</strong> to silently issue a new Access Token without forcing re-login.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="page-foot">
+    <span>Backend APIs, Connection Pooling &amp; Auth Tokens</span>
+    <span>Page 03 / 05</span>
+  </footer>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page">
+  <div class="page-content">
+    <div class="page-top">
+      <span class="page-top-left">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Emblem" />
+        Full-Stack Interview Q&amp;A Cheat Sheet
+      </span>
+      <span class="page-badge">04 / 05</span>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q27</span>
+          <span class="q-text">Password Hashing (<code>bcrypt</code>) vs Encryption?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Encryption:</strong> Two-way (can decrypt with key)—used for tokens/private PII.</li>
+          <li><strong>Hashing (<code>bcrypt</code> / <code>argon2</code>):</strong> <strong>One-way only</strong> + random salt—nobody can reverse a password even if the database leaks.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q28</span>
+          <span class="q-text">XSS vs CSRF vs SQL Injection (Fixes)</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>XSS (evil JS):</strong> React escapes JSX by default; keep auth out of <code>localStorage</code>.</li>
+          <li><strong>CSRF (forged requests):</strong> Use <code>SameSite=Lax/Strict</code> cookies + CSRF tokens.</li>
+          <li><strong>SQLi:</strong> Always use parameterized queries / ORMs—never string-concat input.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">
+        <span class="q-num">Q29</span>
+        <span class="q-text">HTTP Security Headers &amp; Safe Cookie Flags?</span>
+      </div>
+      <ul class="bullets">
+        <li><strong>Cookies:</strong> Always combine <code>httpOnly</code> (blocks JS reads) + <code>Secure</code> (HTTPS only) + <code>SameSite</code>.</li>
+        <li><strong>Security Headers (configured in <code>next.config.mjs</code>):</strong> <code>Strict-Transport-Security</code> (HTTPS lock), <code>X-Frame-Options: SAMEORIGIN</code> (clickjacking block), <code>X-Content-Type-Options: nosniff</code>.</li>
+      </ul>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">06 · Databases, Indexing &amp; Redis Caching</h2>
+      <span class="section-tag">Data Layer</span>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q30</span>
+          <span class="q-text">SQL (Postgres/MySQL) vs NoSQL (MongoDB)?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>SQL:</strong> Fixed schema, strong joins &amp; ACID integrity—best for users, billing, orders, SaaS relations.</li>
+          <li><strong>NoSQL:</strong> Flexible JSON docs, fast horizontal write scale—good for logs, nested objects, fast schemas.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card highlight">
+        <div class="qa-q">
+          <span class="q-num">Q31</span>
+          <span class="q-text">What is Database Indexing &amp; its trade-offs?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>What it is:</strong> A fast sorted lookup (B-Tree, like a book’s back index) on columns like <code>email</code> or <code>user_id</code>.</li>
+          <li><strong>Trade-off:</strong> Makes <code>SELECT</code> searches 10–100x faster, while <code>INSERT</code>/<code>UPDATE</code> slow down slightly since indexes update too.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q32</span>
+          <span class="q-text">What is the N+1 Query Problem &amp; how to fix it?</span>
+        </div>
+        <ul class="bullets">
+          <li>Fetching 50 posts (1 query) then looping to fetch each author (50 queries) = <strong>51 queries</strong> → huge DB lag.</li>
+          <li><strong>Fix:</strong> Fetch in 1–2 queries via SQL <code>JOIN</code>, <code>WHERE id IN (...)</code>, or ORM <code>include</code> / batching.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q33</span>
+          <span class="q-text">ACID Transactions in Simple Words?</span>
+        </div>
+        <ul class="bullets">
+          <li>Keeps multi-step writes (debit + credit) safe: <strong>Atomicity</strong> (all or nothing), <strong>Consistency</strong> (valid rules), <strong>Isolation</strong> (no race corruption), <strong>Durability</strong> (survives crash).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">
+        <span class="q-num">Q34</span>
+        <span class="q-text">Why Redis Caching &amp; what is Cache-Aside?</span>
+      </div>
+      <ul class="bullets">
+        <li><strong>Redis:</strong> In-memory RAM store (~1ms reads vs ~30ms disk DB). Used for hot responses, session state, and rate limiting.</li>
+        <li><strong>Cache-Aside:</strong> Read Redis first → on hit, return fast; on miss, read DB, save to Redis with a <strong>TTL expiry</strong>, and delete cache key on updates.</li>
+      </ul>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">07 · Scaling &amp; Infrastructure Basics</h2>
+      <span class="section-tag">System Scale</span>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card highlight">
+        <div class="qa-q">
+          <span class="q-num">Q35</span>
+          <span class="q-text">Vertical Scaling vs Horizontal Scaling?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Vertical (Scale Up):</strong> Bigger CPU/RAM on one box. Simple early on, hits hardware limits &amp; single point of failure.</li>
+          <li><strong>Horizontal (Scale Out):</strong> Add more server instances behind a Load Balancer—scales cleanly if APIs stay stateless.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q36</span>
+          <span class="q-text">Load Balancer, Reverse Proxy &amp; CDN?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Load Balancer:</strong> Splits traffic evenly across healthy servers.</li>
+          <li><strong>Reverse Proxy (Nginx):</strong> Handles SSL, compression &amp; routing cleanly.</li>
+          <li><strong>CDN:</strong> Serves static images/JS from edge nodes closest to users.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="page-foot">
+    <span>Security, Databases, Indexing, Caching &amp; Scaling</span>
+    <span>Page 04 / 05</span>
+  </footer>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="page">
+  <div class="page-content">
+    <div class="page-top">
+      <span class="page-top-left">
+        <img src="../public/assets/TotemAssets/totem-interactive.image.navlogo-DhFcjGkF.Woblo.png" alt="Emblem" />
+        Full-Stack Interview Q&amp;A Cheat Sheet
+      </span>
+      <span class="page-badge">05 / 05</span>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q37</span>
+          <span class="q-text">Monolith vs Microservices?</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Monolith:</strong> One codebase, fast deploy &amp; debugging—ideal for most products early on.</li>
+          <li><strong>Microservices:</strong> Independent services over HTTP/queues—helpful when big teams need separate scaling.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q38</span>
+          <span class="q-text">Docker &amp; Multi-Stage Build (<code>standalone</code>)?</span>
+        </div>
+        <ul class="bullets">
+          <li>Packs app + dependencies so dev and prod behave identically.</li>
+          <li><strong>Multi-stage:</strong> Stage 1 installs deps, Stage 2 builds Next.js, Stage 3 copies only runtime files to lean Alpine image.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">
+        <span class="q-num">Q39</span>
+        <span class="q-text">Git Merge vs Rebase &amp; What does CI/CD automate?</span>
+      </div>
+      <ul class="bullets">
+        <li><strong>Merge:</strong> Preserves branch history with a merge commit (safe on shared branches). <strong>Rebase:</strong> Moves local commits cleanly onto <code>main</code> for linear history.</li>
+        <li><strong>CI/CD (GitHub Actions):</strong> Runs <code>pnpm typecheck</code>, <code>pnpm lint</code>, and <code>pnpm build</code> automatically before deploy so broken code gets blocked early.</li>
+      </ul>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">08 · Your Totem Tech Defense &amp; Smart Questions to Ask</h2>
+      <span class="section-tag">Standout Finish</span>
+    </div>
+
+    <div class="two-col">
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q40</span>
+          <span class="q-text">How did you keep Totem Tech fast despite GSAP, Lenis &amp; 3D Globe?</span>
+        </div>
+        <ul class="bullets">
+          <li>Kept headers, footers &amp; text bands as Server Components; dynamically imported Three.js + <code>OrbitControls</code> only inside <code>Globe.tsx</code>.</li>
+          <li>Sync’d progress hairline via coalesced <code>requestAnimationFrame</code> + <code>ResizeObserver</code> and guarded animations with <code>prefers-reduced-motion</code>.</li>
+        </ul>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">
+          <span class="q-num">Q41</span>
+          <span class="q-text">How did you connect CTAs cleanly to Contact without heavy state libs?</span>
+        </div>
+        <ul class="bullets">
+          <li>Built a lightweight typed CustomEvent bus (<code>lib/funnel-bus.ts</code>) that smoothly scrolls and switches <code>ContactForm</code> between <code>Services</code> &amp; <code>Velocity</code> with exact topic pre-selected.</li>
+          <li>Zero top-level client provider wrapping the whole app.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card highlight">
+      <div class="qa-q">
+        <span class="q-num">Q42</span>
+        <span class="q-text">3 Smart Questions to Ask the Interviewer at the End</span>
+      </div>
+      <ul class="bullets">
+        <li><strong>Immediate Impact:</strong> “What is the #1 product or engineering bottleneck the team wants solved in the first 30–60 days?”</li>
+        <li><strong>Services vs Product Rhythm:</strong> “How does the team balance shipping fast custom client builds alongside Velocity / internal product quality?”</li>
+        <li><strong>Growth Expectation:</strong> “For this role, what would make someone a standout hire after the first 6 months?”</li>
+      </ul>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">Ultra-Fast 30-Second Recall Cheatsheet (Read Right Before Joining)</h2>
+      <span class="section-tag">Rapid Memory</span>
+    </div>
+
+    <div class="rapid-grid">
+      <div class="rapid-card">
+        <div class="r-label">SSR vs CSR</div>
+        <p>CSR = browser runs JS &amp; builds UI. SSR = server builds HTML &amp; sends ready HTML → faster load + SEO.</p>
+      </div>
+      <div class="rapid-card">
+        <div class="r-label">Next Middleware</div>
+        <p>Runs on server <strong>before</strong> page/API resolves—handles auth guards, redirects &amp; rewrites cleanly.</p>
+      </div>
+      <div class="rapid-card">
+        <div class="r-label">HTTP &amp; DB Pooling</div>
+        <p>Keep open connections alive in a pool so requests skip repeated TCP/TLS/DB login handshakes.</p>
+      </div>
+      <div class="rapid-card">
+        <div class="r-label">Access vs Refresh</div>
+        <p>Access = 15-min pass in API headers. Refresh = 7-day <code>httpOnly</code> cookie to silently get new Access tokens.</p>
+      </div>
+      <div class="rapid-card">
+        <div class="r-label">DB Indexing</div>
+        <p>Sorted book-index structure for columns—10x–100x faster reads, slightly slower writes.</p>
+      </div>
+      <div class="rapid-card">
+        <div class="r-label">Scaling</div>
+        <p>Vertical = bigger single box. Horizontal = multiple stateless servers behind a Load Balancer.</p>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span><strong>Golden Rule:</strong> State the 1-line summary first in simple words → pause → give 1 real example if asked!</span>
+      <span style="color: var(--emerald);">All the best for tomorrow — You’ve got this!</span>
+    </div>
+  </div>
+  <footer class="page-foot">
+    <span>Totem Tech Defense, Rapid Recall &amp; Closing Strategy</span>
+    <span>Page 05 / 05</span>
+  </footer>
+</section>
+
+</body>
+</html>
